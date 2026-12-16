@@ -1,0 +1,2994 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>جهاز مفقود — iPhone</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* إعداد الخطوط والاتجاه العام */
+    :root {
+      --bg-page: #090a0f;
+      --bg-panel: #11131a;
+      --border-subtle: rgba(255, 255, 255, 0.09);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Cairo', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg-page);
+      color: #f3f4f6;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* إطار الآيفون الواقعي */
+    .iphone-bezel {
+      position: relative;
+      width: 100%;
+      max-width: 390px;
+      aspect-ratio: 390 / 844;
+      border-radius: 52px;
+      background: linear-gradient(145deg, #2d3038 0%, #14161a 45%, #23262e 100%);
+      padding: 11px;
+      box-shadow:
+        0 25px 70px rgba(0, 0, 0, 0.85),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.14),
+        inset 0 0 12px rgba(0, 0, 0, 0.9);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+
+    .iphone-bezel:hover {
+      box-shadow:
+        0 30px 80px rgba(0, 0, 0, 0.92),
+        inset 0 0 0 2px rgba(255, 255, 255, 0.2),
+        inset 0 0 14px rgba(0, 0, 0, 0.95);
+    }
+
+    /* أزرار جانبية وهمية للجهاز */
+    .side-btn-left-1 {
+      position: absolute;
+      left: -3px;
+      top: 120px;
+      width: 3px;
+      height: 30px;
+      border-radius: 3px 0 0 3px;
+      background: #3a3e47;
+    }
+    .side-btn-left-2 {
+      position: absolute;
+      left: -3px;
+      top: 170px;
+      width: 3px;
+      height: 55px;
+      border-radius: 3px 0 0 3px;
+      background: #3a3e47;
+    }
+    .side-btn-left-3 {
+      position: absolute;
+      left: -3px;
+      top: 238px;
+      width: 3px;
+      height: 55px;
+      border-radius: 3px 0 0 3px;
+      background: #3a3e47;
+    }
+    .side-btn-right {
+      position: absolute;
+      right: -3px;
+      top: 185px;
+      width: 3px;
+      height: 82px;
+      border-radius: 0 3px 3px 0;
+      background: #3a3e47;
+    }
+
+    /* شاشة الجهاز الداخلية */
+    .iphone-screen {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 42px;
+      overflow: hidden;
+      background: #000000;
+      display: flex;
+      flex-direction: column;
+      user-select: none;
+    }
+
+    /* الجزيرة التفاعلية (Dynamic Island) */
+    .dynamic-island {
+      position: absolute;
+      top: 11px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 112px;
+      height: 30px;
+      background: #000000;
+      border-radius: 999px;
+      z-index: 40;
+      box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      padding-right: 10px;
+    }
+
+    .island-lens {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #1f3b6e 0%, #09101f 65%, #03050a 100%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+    }
+
+    /* شريط الحالة العلوي */
+    .status-bar {
+      position: relative;
+      z-index: 30;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 24px 6px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #ffffff;
+      direction: ltr;
+    }
+
+    /* مؤشر السحب السفلي */
+    .home-indicator {
+      position: absolute;
+      bottom: 7px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 124px;
+      height: 4.5px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.85);
+      z-index: 45;
+      cursor: pointer;
+    }
+
+    /* خلفيات الشاشات المحددة */
+    .wp-lock-home {
+      background:
+        radial-gradient(circle at 75% 12%, rgba(92, 42, 168, 0.52) 0%, transparent 45%),
+        radial-gradient(circle at 20% 25%, rgba(28, 36, 98, 0.45) 0%, transparent 50%),
+        linear-gradient(180deg, #0b0718 0%, #05050a 55%, #020204 100%);
+    }
+
+    .wp-alarm {
+      background:
+        radial-gradient(circle at 50% 22%, rgba(146, 86, 12, 0.48) 0%, rgba(56, 32, 6, 0.22) 42%, rgba(0, 0, 0, 1) 76%);
+    }
+
+    .marble-floor {
+      background-color: #d8d3cb;
+      background-image:
+        radial-gradient(circle at 54% 45%, rgba(255, 243, 210, 0.72) 0%, rgba(255, 243, 210, 0.15) 38%, transparent 68%),
+        linear-gradient(135deg, rgba(110, 102, 92, 0.16) 0%, transparent 28%, rgba(255, 255, 255, 0.35) 55%, rgba(95, 88, 80, 0.14) 100%),
+        linear-gradient(62deg, transparent 48%, rgba(115, 106, 95, 0.36) 49%, rgba(115, 106, 95, 0.36) 50.3%, transparent 51.3%),
+        linear-gradient(-28deg, transparent 74%, rgba(115, 106, 95, 0.28) 74.8%, rgba(115, 106, 95, 0.28) 75.7%, transparent 76.5%);
+    }
+
+    /* إخفاء شريط التمرير مع الإبقاء على قابلية التمرير */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* تأثير الظهور السلس */
+    @keyframes fadeSlideUp {
+      from {
+        opacity: 0;
+        transform: translateY(8px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .screen-enter {
+      animation: fadeSlideUp 0.24s ease-out;
+    }
+
+    @keyframes pulseRing {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.06); }
+    }
+
+    .ring-pulse {
+      animation: pulseRing 1.3s infinite ease-in-out;
+    }
+  </style>
+</head>
+<body>
+  <!-- رسالة تنبيه داخلية بديلة عن alert -->
+  <div id="toastBanner" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] bg-zinc-900/95 border border-amber-400/40 text-amber-200 px-4 py-2.5 rounded-2xl shadow-2xl text-xs sm:text-sm font-semibold text-center backdrop-blur-md">
+  </div>
+
+  <!-- منطقة العرض الرئيسية: جوال واحد فقط في المنتصف -->
+  <main class="min-h-screen w-full flex items-center justify-center px-4 py-6">
+    <div id="singleMount" class="w-full flex justify-center"></div>
+  </main>
+
+  <!-- نافذة تطبيق الموسيقى والمقطع الصوتي -->
+  <div id="musicAppModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" dir="rtl">
+    <div class="w-full max-w-[350px] rounded-3xl bg-zinc-900 border border-white/15 p-5 text-white shadow-2xl">
+      <div class="flex items-center justify-between mb-5">
+        <div class="flex items-center gap-2">
+          <span class="w-8 h-8 rounded-lg bg-gradient-to-b from-rose-400 to-rose-600 flex items-center justify-center">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+          </span>
+          <span class="font-bold text-sm">الموسيقى</span>
+        </div>
+        <button type="button" onclick="closeMusicApp()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-sm cursor-pointer">✕</button>
+      </div>
+
+      <div class="rounded-2xl bg-white/10 border border-white/10 p-4">
+        <div class="flex items-center gap-3">
+          <button id="voicePlayBtn" type="button" onclick="toggleVoiceClip()" class="w-11 h-11 rounded-full bg-rose-500 hover:bg-rose-400 flex items-center justify-center shrink-0 transition cursor-pointer">
+            <span id="voicePlayIcon">▶</span>
+          </button>
+          <div class="flex-1 min-w-0 text-right">
+            <p class="text-sm font-bold truncate">تسجيل صوتي قصير</p>
+            <p id="voiceStatusText" class="text-xs text-white/65">جاهز للتشغيل • 0:14</p>
+          </div>
+        </div>
+
+        <div class="mt-4">
+          <div class="w-full h-1.5 rounded-full bg-white/15 overflow-hidden">
+            <div id="voiceProgressBar" class="h-full w-0 bg-rose-400 transition-all duration-200"></div>
+          </div>
+          <div class="flex justify-between text-[11px] text-white/60 mt-1.5" dir="ltr">
+            <span id="voiceCurrentTime">0:00</span>
+            <span>0:14</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- نافذة البحث الفورية (Spotlight) -->
+  <div id="spotlightModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-md flex items-center justify-center p-4" dir="rtl">
+    <div class="w-full max-w-[350px] rounded-3xl bg-zinc-900/95 border border-white/15 p-4 text-white shadow-2xl space-y-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2 flex-1 rounded-2xl bg-white/10 border border-white/10 px-3 py-2">
+          <svg class="w-4 h-4 text-zinc-400 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+          <input
+            id="spotlightInput"
+            type="text"
+            oninput="updateSpotlightResults(this.value)"
+            placeholder="ابحث في الدردشات، الملاحظات، الصور، الملفات..."
+            class="w-full bg-transparent text-xs font-semibold text-white placeholder-zinc-400 focus:outline-none"
+          />
+        </div>
+        <button type="button" onclick="closeSpotlightSearch()" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/20 flex items-center justify-center text-xs shrink-0 cursor-pointer">✕</button>
+      </div>
+
+      <div id="spotlightResults" class="max-h-72 overflow-y-auto no-scrollbar space-y-2 text-right"></div>
+    </div>
+  </div>
+
+  <script>
+    /**
+     * نظام المؤثرات الصوتية عبر Web Audio API (بدون الحاجة لملفات خارجية)
+     */
+    const SFX = {
+      ctx: null,
+      ringInterval: null,
+      alarmInterval: null,
+
+      ensureCtx() {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (!AudioCtx) return null;
+        if (!this.ctx) {
+          this.ctx = new AudioCtx();
+        }
+        if (this.ctx.state === 'suspended') {
+          this.ctx.resume().catch(() => {});
+        }
+        return this.ctx;
+      },
+
+      playClick() {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(640, now);
+        osc.frequency.exponentialRampToValueAtTime(280, now + 0.045);
+        gain.gain.setValueAtTime(0.06, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.045);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.05);
+      },
+
+      playNotification() {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [784, 1046.5].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.09);
+          gain.gain.setValueAtTime(0.001, now + idx * 0.09);
+          gain.gain.linearRampToValueAtTime(0.08, now + idx * 0.09 + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.09 + 0.22);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.09);
+          osc.stop(now + idx * 0.09 + 0.24);
+        });
+      },
+
+      playUnlock() {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [523.25, 659.25, 783.99].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.setValueAtTime(freq, now + idx * 0.07);
+          gain.gain.setValueAtTime(0.07, now + idx * 0.07);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + idx * 0.07 + 0.18);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + idx * 0.07);
+          osc.stop(now + idx * 0.07 + 0.2);
+        });
+      },
+
+      playRingBurst() {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        // نغمة رنين مزدوجة قريبة من رنين الجوال
+        for (let b = 0; b < 2; b++) {
+          const start = now + b * 0.24;
+          const osc1 = ctx.createOscillator();
+          const osc2 = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc1.type = 'sine';
+          osc2.type = 'sine';
+          osc1.frequency.setValueAtTime(880, start);
+          osc2.frequency.setValueAtTime(1174.66, start);
+          gain.gain.setValueAtTime(0.001, start);
+          gain.gain.linearRampToValueAtTime(0.08, start + 0.02);
+          gain.gain.exponentialRampToValueAtTime(0.001, start + 0.16);
+          osc1.connect(gain);
+          osc2.connect(gain);
+          gain.connect(ctx.destination);
+          osc1.start(start);
+          osc2.start(start);
+          osc1.stop(start + 0.17);
+          osc2.stop(start + 0.17);
+        }
+      },
+
+      startCallRing() {
+        this.stopCallRing();
+        this.playRingBurst();
+        this.ringInterval = setInterval(() => {
+          this.playRingBurst();
+        }, 1650);
+      },
+
+      stopCallRing() {
+        if (this.ringInterval) {
+          clearInterval(this.ringInterval);
+          this.ringInterval = null;
+        }
+      },
+
+      playAlarmBeep() {
+        const ctx = this.ensureCtx();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        [0, 0.16, 0.32].forEach((offset) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'square';
+          osc.frequency.setValueAtTime(987.77, now + offset);
+          gain.gain.setValueAtTime(0.045, now + offset);
+          gain.gain.exponentialRampToValueAtTime(0.001, now + offset + 0.11);
+          osc.connect(gain);
+          gain.connect(ctx.destination);
+          osc.start(now + offset);
+          osc.stop(now + offset + 0.12);
+        });
+      },
+
+      startAlarmSound() {
+        this.stopAlarmSound();
+        this.playAlarmBeep();
+        this.alarmInterval = setInterval(() => {
+          this.playAlarmBeep();
+        }, 1200);
+      },
+
+      stopAlarmSound() {
+        if (this.alarmInterval) {
+          clearInterval(this.alarmInterval);
+          this.alarmInterval = null;
+        }
+      }
+    };
+
+    // تشغيل صوت ضغطة خفيف عند أي نقر على زر أو عنصر تفاعلي
+    document.addEventListener('pointerdown', (e) => {
+      if (e.target.closest('button, .cursor-pointer, .home-indicator')) {
+        SFX.playClick();
+      }
+    }, { passive: true });
+
+    /**
+     * حالة اللعبة التفاعلية المتكاملة
+     */
+    const GAME = {
+      screen: 'lock',
+      activeChatId: null,
+      activeNoteId: null,
+      activePhotoId: null,
+      activeFileId: null,
+      activeWaFilter: 'الكل',
+      activeZoom: '1x',
+      activeCameraMode: 'صورة',
+      flashActive: true,
+      alarmSnoozed: false,
+      alarmTriggeredByTimer: false,
+      phoneTab: 'recents',
+      terminalInput: '',
+      terminalHistory: [
+        'iOS Recovery Shell v4.2 — read-only mode',
+        'Mounted /var/mobile/Media [14% battery remaining]',
+        'Type "help" for available diagnostic commands.'
+      ],
+      clues: {
+        readNotice: false,
+        checkedGroup: false,
+        checkedRashid: false,
+        checkedNawaf: false,
+        checkedMajed: false,
+        checkedNote1: false,
+        checkedNote2: false,
+        checkedPhotoExif: false,
+        checkedCalendar: false,
+        answeredCall: false,
+        unlockedLog: false,
+        unlockedArchive: false,
+        unlockedFinal: false
+      },
+      locks: {
+        noteSecret: { unlocked: false, input: '', code: '4820', error: '' },
+        folderTrip: { unlocked: false, input: '', code: '515', error: '' },
+        finalVault: { unlocked: false, input: '', code: '0915', error: '' }
+      },
+      liveBanner: null,
+      callState: {
+        active: false,
+        answered: false,
+        step: 0,
+        ended: false,
+        caller: 'ماجد',
+        sub: 'جوال الإمارات • مكالمة واردة'
+      },
+      triggeredCallOnce: false,
+      triggeredWarningOnce: false,
+      finalPopupSequenceStarted: false,
+      celebrationMessages: [],
+      endingStage: 0,
+      readChats: [],
+      safariUrl: 'https://maps.apple.com/?q=oasis-resthouse',
+      safariBookmark: null
+    };
+
+    /**
+     * حالة تطبيق الحاسبة الحقيقي
+     */
+    const calcState = {
+      display: '135',
+      prevValue: null,
+      operator: null,
+      waitingForNew: true
+    };
+
+    function calcInputDigit(digit) {
+      if (calcState.display === 'خطأ') {
+        calcState.display = digit === '.' ? '0.' : String(digit);
+        calcState.waitingForNew = false;
+        renderAll();
+        return;
+      }
+      if (calcState.waitingForNew) {
+        calcState.display = digit === '.' ? '0.' : String(digit);
+        calcState.waitingForNew = false;
+      } else {
+        if (digit === '.' && calcState.display.includes('.')) return;
+        calcState.display = calcState.display === '0' && digit !== '.'
+          ? String(digit)
+          : calcState.display + String(digit);
+      }
+      renderAll();
+    }
+
+    function calcClear() {
+      calcState.display = '0';
+      calcState.prevValue = null;
+      calcState.operator = null;
+      calcState.waitingForNew = false;
+      renderAll();
+    }
+
+    function calcToggleSign() {
+      if (calcState.display === '0' || calcState.display === 'خطأ') return;
+      calcState.display = String(parseFloat(calcState.display) * -1);
+      renderAll();
+    }
+
+    function calcPercent() {
+      if (calcState.display === 'خطأ') return;
+      calcState.display = String(Number((parseFloat(calcState.display) / 100).toFixed(8)));
+      renderAll();
+    }
+
+    function calcCompute(a, b, op) {
+      if (op === '+') return a + b;
+      if (op === '-') return a - b;
+      if (op === '×') return a * b;
+      if (op === '÷') return b === 0 ? 'خطأ' : a / b;
+      return b;
+    }
+
+    function calcSetOperator(nextOp) {
+      if (calcState.display === 'خطأ') return;
+      const current = parseFloat(calcState.display);
+      if (calcState.operator && !calcState.waitingForNew) {
+        const result = calcCompute(calcState.prevValue, current, calcState.operator);
+        calcState.display = result === 'خطأ' ? 'خطأ' : String(Number(result.toFixed(8)));
+        calcState.prevValue = result === 'خطأ' ? null : result;
+      } else {
+        calcState.prevValue = current;
+      }
+      calcState.operator = nextOp;
+      calcState.waitingForNew = true;
+      renderAll();
+    }
+
+    function calcEquals() {
+      if (!calcState.operator || calcState.prevValue === null || calcState.display === 'خطأ') return;
+      const current = parseFloat(calcState.display);
+      const result = calcCompute(calcState.prevValue, current, calcState.operator);
+      calcState.display = result === 'خطأ' ? 'خطأ' : String(Number(result.toFixed(8)));
+      calcState.prevValue = null;
+      calcState.operator = null;
+      calcState.waitingForNew = true;
+      renderAll();
+    }
+
+    let toastTimeout = null;
+    let bannerTimeout = null;
+    let popupQueueTimers = [];
+
+    function showToast(message) {
+      const el = document.getElementById('toastBanner');
+      if (!el) return;
+      el.textContent = message;
+      el.classList.remove('hidden');
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        el.classList.add('hidden');
+      }, 3000);
+    }
+
+    function pushLiveBanner(title, body, targetScreen = null, targetChat = null, durationMs = 5200) {
+      GAME.liveBanner = { title, body, targetScreen, targetChat, time: 'الآن' };
+      SFX.playNotification();
+      renderAll();
+      clearTimeout(bannerTimeout);
+      bannerTimeout = setTimeout(() => {
+        GAME.liveBanner = null;
+        renderAll();
+      }, durationMs);
+    }
+
+    function dismissLiveBanner() {
+      if (!GAME.liveBanner) return;
+      const { targetScreen, targetChat } = GAME.liveBanner;
+      GAME.liveBanner = null;
+      if (targetChat) {
+        openChat(targetChat);
+      } else if (targetScreen) {
+        navigate(targetScreen);
+      } else {
+        renderAll();
+      }
+    }
+
+    function navigate(screenName) {
+      if (GAME.screen === 'alarm' && screenName !== 'alarm') {
+        SFX.stopAlarmSound();
+      }
+      GAME.screen = screenName;
+
+      if (screenName === 'alarm' && !GAME.alarmSnoozed) {
+        SFX.startAlarmSound();
+      }
+
+      if (screenName === 'whatsapp' && !GAME.triggeredWarningOnce) {
+        GAME.triggeredWarningOnce = true;
+        setTimeout(() => {
+          pushLiveBanner(
+            'شلة الاستراحة',
+            'ماجد: يا عيال أحد يرد على جواله! إذا طاح بيد غريب رحنا فيها',
+            'whatsapp_chat',
+            'shilla'
+          );
+        }, 1400);
+      }
+
+      if ((screenName === 'files' || screenName === 'photos') && GAME.clues.checkedGroup && !GAME.triggeredCallOnce) {
+        GAME.triggeredCallOnce = true;
+        setTimeout(() => {
+          triggerIncomingCall();
+        }, 1800);
+      }
+
+      renderAll();
+    }
+
+    function triggerIncomingCall() {
+      GAME.callState = {
+        active: true,
+        answered: false,
+        step: 0,
+        ended: false,
+        caller: 'ماجد',
+        sub: 'جوال • مكالمة صوتية واردة'
+      };
+      SFX.startCallRing();
+      renderAll();
+    }
+
+    function answerCall() {
+      SFX.stopCallRing();
+      GAME.callState.answered = true;
+      GAME.callState.step = 0;
+      GAME.clues.answeredCall = true;
+      renderAll();
+    }
+
+    function nextCallLine() {
+      if (GAME.callState.step < 3) {
+        GAME.callState.step += 1;
+        renderAll();
+      } else {
+        endCall();
+      }
+    }
+
+    function endCall() {
+      SFX.stopCallRing();
+      GAME.callState.active = false;
+      GAME.callState.ended = true;
+      showToast('انتهت المكالمة — راجع محادثة ماجد والملاحظات');
+      renderAll();
+    }
+
+    function getBatteryLevel() {
+      const count = Object.values(GAME.clues).filter(Boolean).length;
+      return Math.max(6, 15 - Math.floor(count / 2));
+    }
+
+    function getClockText() {
+      if (GAME.endingStage > 0) return '١٢:٠٠';
+      const count = Object.values(GAME.clues).filter(Boolean).length;
+      if (count >= 9) return '٨:٢٤';
+      if (count >= 6) return '٨:١٦';
+      if (count >= 3) return '٨:٠٧';
+      return '٧:٥٨';
+    }
+
+    function renderStatusBar(customTime = null) {
+      const timeText = customTime || getClockText();
+      const bat = getBatteryLevel();
+      return `
+        <div class="status-bar">
+          <span class="tracking-tight font-bold text-[13px]">${timeText}</span>
+          <div class="flex items-center gap-1.5">
+            <div class="flex items-end gap-[1.5px] h-2.5">
+              <span class="w-[2.5px] h-1 bg-white rounded-[0.5px]"></span>
+              <span class="w-[2.5px] h-1.5 bg-white rounded-[0.5px]"></span>
+              <span class="w-[2.5px] h-2 bg-white rounded-[0.5px]"></span>
+              <span class="w-[2.5px] h-2.5 bg-white/40 rounded-[0.5px]"></span>
+            </div>
+            <svg class="w-3.5 h-3.5 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M12 18c1.1 0 2 .9 2 2s-.9 2-2 2-2-.9-2-2 .9-2 2-2zm-4.9-2.3l1.4 1.4C9.4 16.4 10.6 16 12 16s2.6.4 3.5 1.1l1.4-1.4C15.6 14.6 13.9 14 12 14s-3.6.6-4.9 1.7zm-2.8-2.8l1.4 1.4C7.3 13 9.5 12.2 12 12.2s4.7.8 6.3 2.1l1.4-1.4C17.7 11.1 15 10 12 10s-5.7 1.1-7.7 2.9zm-2.8-2.8l1.4 1.4C5.2 9.9 8.4 8.6 12 8.6s6.8 1.3 9.1 3.1l1.4-1.4C19.8 8.2 16.1 6.6 12 6.6s-7.8 1.6-10.5 3.5z"/>
+            </svg>
+            <div class="flex items-center">
+              <div class="w-[22px] h-[11px] rounded-[3px] border border-white/60 p-[1.5px] flex items-center bg-black/40">
+                <div class="h-full bg-[#ff3b30] rounded-[1.5px]" style="width: ${bat}%;"></div>
+              </div>
+              <div class="w-[1.5px] h-[4px] bg-white/60 rounded-r-sm ml-[0.5px]"></div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderAvatar(letter, bgClass = 'bg-zinc-700', textClass = 'text-white') {
+      return `
+        <div class="w-10 h-10 rounded-full ${bgClass} ${textClass} flex items-center justify-center shrink-0 font-extrabold text-sm border border-white/10">
+          ${letter}
+        </div>
+      `;
+    }
+
+    function renderGroupAvatar() {
+      return `
+        <div class="w-10 h-10 rounded-full bg-emerald-950 border-2 border-[#16a34a] flex items-center justify-center shrink-0 text-emerald-300">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+            <path d="M16 11c1.66 0 2.99-1.34 2.99-3S17.66 5 16 5c-1.66 0-3 1.34-3 3s1.34 3 3 3zm-8 0c1.66 0 2.99-1.34 2.99-3S9.66 5 8 5C6.34 5 5 6.34 5 8s1.34 3 3 3zm0 2c-2.33 0-7 1.17-7 3.5V19h14v-2.5c0-2.33-4.67-3.5-7-3.5zm8 0c-.29 0-.62.02-.97.05 1.16.84 1.97 1.97 1.97 3.45V19h6v-2.5c0-2.33-4.67-3.5-7-3.5z"/>
+          </svg>
+        </div>
+      `;
+    }
+
+    let lockTouchStartY = null;
+    let lockDragging = false;
+
+    function handleLockPointerDown(e) {
+      lockTouchStartY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : null);
+      lockDragging = true;
+    }
+
+    function handleLockPointerMove(e) {
+      if (!lockDragging || lockTouchStartY === null) return;
+      const currentY = e.clientY !== undefined ? e.clientY : (e.touches && e.touches[0] ? e.touches[0].clientY : null);
+      if (currentY === null) return;
+      const deltaY = lockTouchStartY - currentY;
+      if (deltaY > 55) {
+        lockDragging = false;
+        lockTouchStartY = null;
+        navigate('home');
+      }
+    }
+
+    function handleLockPointerUp() {
+      lockDragging = false;
+      lockTouchStartY = null;
+    }
+
+    function renderLockScreen() {
+      const bat = getBatteryLevel();
+      return `
+        <div
+          onpointerdown="handleLockPointerDown(event)"
+          onpointermove="handleLockPointerMove(event)"
+          onpointerup="handleLockPointerUp()"
+          onpointercancel="handleLockPointerUp()"
+          class="relative w-full h-full wp-lock-home text-white flex flex-col justify-between overflow-hidden touch-none"
+        >
+          <div>
+            ${renderStatusBar('٧:٥٨')}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="mt-7 px-4 text-center">
+              <div class="text-[13px] font-bold text-white/95 tracking-tight">
+                الثلاثاء ١٥ ديسمبر
+              </div>
+              <div class="text-[64px] leading-none font-extrabold text-white/90 mt-1 tracking-tight">
+                ٧:٥٨
+              </div>
+
+              <div onclick="GAME.clues.readNotice = true; showToast('ملاحظة شاشة القفل: الجهاز طايح عند ممشى الواحة')" class="cursor-pointer mt-3 mx-auto max-w-[330px] rounded-2xl bg-black/45 border border-white/10 px-3.5 py-2.5 backdrop-blur-md">
+                <div class="text-[15px] font-extrabold text-white">هذا الجوال مفقود</div>
+                <div class="text-[11.5px] font-semibold text-white/85 mt-0.5">
+                  إذا لقيته لا تقفل الشاشة، تواصل مع الشباب في الواتساب.
+                </div>
+              </div>
+            </div>
+
+            <div class="mt-3.5 px-3 space-y-1.5 overflow-y-auto no-scrollbar max-h-[435px]">
+              <div onclick="openChat('shilla')" class="cursor-pointer rounded-2xl bg-[#1c1d24]/80 hover:bg-[#252730]/90 transition px-3 py-2 border border-white/5 flex items-start gap-2.5">
+                <div class="relative shrink-0 mt-0.5">
+                  ${renderGroupAvatar()}
+                  <span class="w-4 h-4 rounded-full bg-[#25d366] text-white text-[9px] flex items-center justify-center absolute -bottom-0.5 -right-0.5 border border-black font-bold">W</span>
+                </div>
+                <div class="flex-1 min-w-0 text-right">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[12px] font-bold text-white truncate">شلة الاستراحة</span>
+                    <span class="text-[10.5px] text-white/60 shrink-0">٧:٥٥ ص</span>
+                  </div>
+                  <p class="text-[11.5px] text-white/90 leading-snug mt-0.5">
+                    ماجد: يا جماعة اللي يلقى هالجوال لا يفتح مجلد الملفات تكفون
+                  </p>
+                </div>
+              </div>
+
+              <div onclick="openChat('rashid')" class="cursor-pointer rounded-2xl bg-[#1c1d24]/80 hover:bg-[#252730]/90 transition px-3 py-2 border border-white/5 flex items-center gap-2.5">
+                <div class="relative shrink-0">
+                  ${renderAvatar('ر', 'bg-sky-900', 'text-sky-200')}
+                  <span class="w-4 h-4 rounded-full bg-[#25d366] text-white text-[9px] flex items-center justify-center absolute -bottom-0.5 -right-0.5 border border-black font-bold">W</span>
+                </div>
+                <div class="flex-1 min-w-0 text-right">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[12px] font-bold text-white">راشد</span>
+                    <span class="text-[10.5px] text-white/60">٧:٤٢ ص</span>
+                  </div>
+                  <p class="text-[11.5px] text-white/85 truncate">وينك مختفي؟ماباقي شي على الموعدد </p>
+                </div>
+              </div>
+
+              <div onclick="openChat('nawaf')" class="cursor-pointer rounded-2xl bg-[#1c1d24]/80 hover:bg-[#252730]/90 transition px-3 py-2 border border-white/5 flex items-start gap-2.5">
+                <div class="relative shrink-0 mt-0.5">
+                  ${renderAvatar('ن', 'bg-amber-900', 'text-amber-200')}
+                  <span class="w-4 h-4 rounded-full bg-[#25d366] text-white text-[9px] flex items-center justify-center absolute -bottom-0.5 -right-0.5 border border-black font-bold">W</span>
+                </div>
+                <div class="flex-1 min-w-0 text-right">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-[12px] font-bold text-white">نواف</span>
+                    <span class="text-[10.5px] text-white/60">٧:٣٠ ص</span>
+                  </div>
+                  <p class="text-[11.5px] text-white/90 leading-snug mt-0.5">
+                    أرسلت لك ترتيب الأرقام اللي طلبته أمس، شيك عليه قبل ما تقفل
+                  </p>
+                </div>
+              </div>
+
+              <div onclick="navigate('calendar')" class="cursor-pointer rounded-2xl bg-[#1c1d24]/80 hover:bg-[#252730]/90 transition px-3 py-2 border border-white/5 flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-white overflow-hidden flex flex-col shrink-0">
+                  <div class="bg-[#ef4444] text-white text-[8.5px] font-bold text-center py-0.5">الثلاثاء</div>
+                  <div class="flex-1 flex items-center justify-center text-zinc-900 font-extrabold text-sm">١٥</div>
+                </div>
+                <div class="flex-1 min-w-0 text-right">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[12px] font-bold text-white">التقويم</span>
+                    <span class="text-[10.5px] text-white/60">٧:٠٠ ص</span>
+                  </div>
+                  <p class="text-[11px] text-white/90">تذكير: تصفية الحسابات قبل منتصف الليل</p>
+                </div>
+              </div>
+
+              <div class="rounded-2xl bg-[#1c1d24]/80 px-3 py-2 border border-white/5 flex items-center gap-2.5">
+                <div class="w-10 h-10 rounded-xl bg-zinc-800 border border-white/10 flex items-center justify-center shrink-0">
+                  <div class="w-6 h-3.5 rounded-[3px] border border-white/80 p-[1.5px] flex items-center">
+                    <div class="w-[25%] h-full bg-[#ff3b30] rounded-[1px]"></div>
+                  </div>
+                </div>
+                <div class="flex-1 min-w-0 text-right">
+                  <div class="flex items-center justify-between">
+                    <span class="text-[12px] font-bold text-white">البطارية</span>
+                    <span class="text-[10.5px] text-white/60">٦:٥٠ ص</span>
+                  </div>
+                  <p class="text-[11px] text-white/90">${bat}٪ من البطارية متبقية</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="px-7 pb-6 pt-2">
+            <div class="flex items-center justify-between">
+              <button type="button" onclick="navigate('camera')" class="w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 border border-white/10 flex items-center justify-center text-white transition cursor-pointer" title="الكاميرا">
+                <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                  <path d="M9 4L7.17 6H4c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-3.17L15 4H9zm3 12.5c-2.21 0-4-1.79-4-4s1.79-4 4-4 4 1.79 4 4-1.79 4-4 4z"/>
+                </svg>
+              </button>
+
+              <div
+                onpointerdown="handleLockPointerDown(event)"
+                class="flex flex-col items-center gap-1 cursor-grab active:cursor-grabbing select-none py-1 px-2"
+                title="اسحب للأعلى للفتح"
+              >
+                <span class="text-[12px] font-bold text-white/90 hover:text-white transition">
+                  اسحب لفوق للفتح
+                </span>
+              </div>
+
+             <button type="button" id="flashlightBtn" onclick="toggleFlashlight(this)" class="w-10 h-10 rounded-full bg-black/55 hover:bg-black/75 border border-white/10 flex items-center justify-center text-white transition cursor-pointer" title="المصباح">
+  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+    <path d="M9 2h6v3H9V2zm-1 5h8l1.5 4.5V22h-13V11.5L8 7zm4 6a1.5 1.5 0 100 3 1.5 1.5 0 000-3z"/>
+  </svg>
+</button>
+            </div>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderHomeScreen() {
+      const apps = [
+        {
+          label: 'الساعة',
+          target: 'alarm',
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-black border border-white/15 flex items-center justify-center">
+            <svg class="w-9 h-9" viewBox="0 0 40 40">
+              <circle cx="20" cy="20" r="17" fill="#111" stroke="#fff" stroke-width="1.5"/>
+              <line x1="20" y1="20" x2="20" y2="10" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="20" y1="20" x2="27" y2="20" stroke="#fff" stroke-width="2" stroke-linecap="round"/>
+              <line x1="20" y1="20" x2="14" y2="27" stroke="#f97316" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+          </div>`
+        },
+        {
+          label: 'التقويم',
+          target: 'calendar',
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-white overflow-hidden flex flex-col shadow">
+            <div class="bg-[#ef4444] text-white text-[8.5px] font-bold text-center py-0.5">الثلاثاء</div>
+            <div class="flex-1 flex items-center justify-center text-zinc-900 font-extrabold text-lg leading-none">١٥</div>
+          </div>`
+        },
+        {
+          label: 'الملاحظات',
+          target: 'notes',
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-white overflow-hidden flex flex-col shadow">
+            <div class="h-3.5 bg-[#facc15] border-b border-amber-300"></div>
+            <div class="flex-1 bg-white flex flex-col justify-evenly px-1.5 py-1">
+              <span class="h-[1px] bg-zinc-200 w-full"></span>
+              <span class="h-[1px] bg-zinc-200 w-full"></span>
+              <span class="h-[1px] bg-zinc-200 w-full"></span>
+            </div>
+          </div>`
+        },
+        {
+          label: 'الصور',
+          target: 'photos',
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-white flex items-center justify-center shadow">
+            <div class="relative w-8 h-8">
+              <span class="w-3.5 h-3.5 rounded-full bg-[#f43f5e]/85 absolute top-0 left-1/2 -translate-x-1/2"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#fb923c]/85 absolute top-1.5 right-0"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#eab308]/85 absolute bottom-0 right-1"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#22c55e]/85 absolute bottom-0 left-1"></span>
+              <span class="w-3.5 h-3.5 rounded-full bg-[#3b82f6]/85 absolute top-1.5 left-0"></span>
+            </div>
+          </div>`
+        },
+        {
+          label: 'الإعدادات',
+          target: 'lock',
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-gradient-to-b from-zinc-500 to-zinc-700 flex items-center justify-center text-zinc-200 shadow">
+            <svg class="w-8 h-8" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M19.14 12.94c.04-.3.06-.61.06-.94s-.02-.64-.07-.94l2.03-1.58a.49.49 0 00.12-.61l-1.92-3.32a.49.49 0 00-.59-.22l-2.39.96c-.5-.38-1.03-.7-1.62-.94l-.36-2.54a.48.48 0 00-.48-.41h-3.84a.48.48 0 00-.48.41l-.36 2.54c-.59.24-1.13.57-1.62.94l-2.39-.96a.49.49 0 00-.59.22L2.74 8.87a.48.48 0 00.12.61l2.03 1.58c-.05.3-.07.62-.07.94s.02.64.07.94l-2.03 1.58a.49.49 0 00-.12.61l1.92 3.32c.12.22.37.29.59.22l2.39-.96c.5.38 1.03.7 1.62.94l.36 2.54c.05.24.27.41.48.41h3.84c.24 0 .44-.17.47-.41l.36-2.54c.59-.24 1.13-.56 1.62-.94l2.39.96c.22.08.47 0 .59-.22l1.92-3.32c.12-.22.07-.47-.12-.61l-2.01-1.58zM12 15.6A3.6 3.6 0 1115.6 12 3.6 3.6 0 0112 15.6z"/>
+            </svg>
+          </div>`
+        },
+        {
+          label: 'الطقس',
+          target: 'home',
+          action: "showToast('الأحساء • 19° صافي — الرطوبة 42%')",
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-gradient-to-b from-sky-400 to-blue-600 flex items-center justify-center shadow relative">
+            <span class="w-4 h-4 rounded-full bg-amber-300 absolute top-2 right-2.5"></span>
+            <span class="w-6 h-3.5 rounded-full bg-white absolute bottom-2.5 left-2 shadow-sm"></span>
+          </div>`
+        },
+        {
+          label: 'الملفات',
+          target: 'files',
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-gradient-to-b from-sky-400 to-blue-600 flex items-center justify-center shadow">
+            <svg class="w-7 h-7 text-white" viewBox="0 0 24 24" fill="currentColor">
+              <path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/>
+            </svg>
+          </div>`
+        },
+        {
+          label: 'الكاميرا',
+          target: 'camera',
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-zinc-200 flex items-center justify-center shadow">
+            <div class="w-9 h-7 rounded-md bg-zinc-800 flex items-center justify-center relative">
+              <span class="w-4 h-4 rounded-full border-2 border-zinc-300 bg-zinc-900"></span>
+              <span class="w-1.5 h-1.5 rounded-full bg-amber-400 top-1 right-1.5 absolute"></span>
+            </div>
+          </div>`
+        },
+        {
+          label: 'الحاسبة',
+          target: 'calculator',
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-zinc-900 border border-white/15 p-1.5 grid grid-cols-3 gap-1 shadow">
+            <span class="rounded-full bg-zinc-600"></span>
+            <span class="rounded-full bg-zinc-600"></span>
+            <span class="rounded-full bg-amber-500"></span>
+            <span class="rounded-full bg-zinc-600"></span>
+            <span class="rounded-full bg-zinc-600"></span>
+            <span class="rounded-full bg-amber-500"></span>
+            <span class="rounded-full bg-zinc-600"></span>
+            <span class="rounded-full bg-zinc-600"></span>
+            <span class="rounded-full bg-amber-500"></span>
+          </div>`
+        },
+        {
+          label: 'الخرائط',
+          target: 'home',
+          action: "showToast('آخر وجهة محفوظة: استراحة الواحة — طريق المطار')",
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-[#ece8dc] overflow-hidden relative shadow">
+            <div class="absolute inset-0 bg-emerald-500/20"></div>
+            <div class="w-full h-2.5 bg-amber-300 rotate-12 mt-5"></div>
+            <div class="w-2.5 h-full bg-white -rotate-12 ml-5 -mt-6"></div>
+            <span class="w-3.5 h-3.5 rounded-full bg-rose-500 border-2 border-white absolute top-3 right-3 shadow"></span>
+          </div>`
+        },
+        {
+          label: 'Terminal',
+          target: 'terminal',
+          icon: `<div class="w-12 h-12 rounded-[13px] bg-[#141416] border border-white/20 flex items-center justify-center font-mono text-white font-bold text-sm shadow">
+            &gt;_
+          </div>`
+        }
+      ];
+
+      return `
+        <div class="relative w-full h-full wp-lock-home text-white flex flex-col justify-between overflow-hidden">
+          <div>
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="mt-6 px-3.5 grid grid-cols-4 gap-y-3 gap-x-2 items-start">
+              <div onclick="navigate('notes')" class="col-span-2 cursor-pointer">
+                <div class="rounded-2xl bg-[#1a1a1d]/95 border border-white/10 overflow-hidden shadow-lg">
+                  <div class="bg-[#facc15] px-2.5 py-1 flex items-center justify-between text-zinc-900">
+                    <span class="text-[11px] font-extrabold">الملاحظات</span>
+                    <svg class="w-3.5 h-3.5" viewBox="0 0 24 24" fill="currentColor"><path d="M10 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V8c0-1.1-.9-2-2-2h-8l-2-2z"/></svg>
+                  </div>
+                  <div class="p-2.5 text-right">
+                    <div class="text-[12px] font-extrabold text-white">تذكير سريع</div>
+                    <p class="text-[10px] text-zinc-300 leading-snug mt-0.5">
+                    لا تنسى تقفل المجلد قبل ما توصل...
+                    </p>
+                  </div>
+                </div>
+                <div class="text-center text-[10px] text-white/90 font-semibold mt-1">الملاحظات</div>
+              </div>
+
+              ${apps.slice(0, 4).map(app => `
+                <button type="button" onclick="${app.action ? app.action : `navigate('${app.target}')`}" class="flex flex-col items-center gap-1 cursor-pointer group">
+                  <div class="group-active:scale-90 transition-transform">${app.icon}</div>
+                  <span class="text-[10px] font-semibold text-white/95 truncate max-w-full">${app.label}</span>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="mt-3 px-3.5 grid grid-cols-4 gap-y-3.5 gap-x-2">
+              ${apps.slice(4).map(app => `
+                <button type="button" onclick="${app.action ? app.action : `navigate('${app.target}')`}" class="flex flex-col items-center gap-1 cursor-pointer group">
+                  <div class="group-active:scale-90 transition-transform">${app.icon}</div>
+                  <span class="text-[10px] font-semibold text-white/95 truncate max-w-full">${app.label}</span>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="px-3.5 pb-6 space-y-3">
+            <div class="flex justify-center">
+              <div onclick="openSpotlightSearch()" class="cursor-pointer inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full bg-white/15 hover:bg-white/25 backdrop-blur-md text-[11px] font-bold text-white/90 transition">
+                <svg class="w-3 h-3" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>بحث</span>
+              </div>
+            </div>
+
+            <div class="rounded-[26px] bg-white/15 backdrop-blur-xl border border-white/10 px-3 py-2.5 flex items-center justify-around">
+              <button type="button" onclick="openMusicApp()" class="w-12 h-12 rounded-[13px] bg-gradient-to-b from-rose-400 to-rose-600 flex items-center justify-center text-white shadow cursor-pointer" title="الموسيقى">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M12 3v10.55c-.59-.34-1.27-.55-2-.55-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4V7h4V3h-6z"/></svg>
+              </button>
+
+              <button type="button" onclick="navigate('whatsapp')" class="relative w-12 h-12 rounded-[13px] bg-gradient-to-b from-[#4ade80] to-[#16a34a] flex items-center justify-center text-white shadow cursor-pointer">
+                <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 00-8.66 15L2 22l5.14-1.35A10 10 0 1012 2zm4.8 14.1c-.2.56-1.16 1.07-1.6 1.13-.42.06-.96.09-1.55-.1-.36-.12-.82-.27-1.41-.53-2.48-1.07-4.1-3.57-4.22-3.73-.12-.17-1-1.33-1-2.54s.63-1.8.86-2.05c.22-.25.49-.31.65-.31h.47c.15 0 .35-.06.55.42.2.49.68 1.66.74 1.78.06.12.1.26.02.42-.08.17-.12.27-.24.41-.12.14-.25.32-.36.43-.12.12-.24.25-.1.49.14.24.61 1 1.31 1.62.9.8 1.66 1.05 1.9 1.17.24.12.38.1.52-.06.14-.16.6-.7.76-.94.16-.24.32-.2.54-.12.22.08 1.4.66 1.64.78.24.12.4.18.46.28.06.1.06.58-.14 1.14z"/></svg>
+                <span class="px-1.5 h-4 rounded-full bg-[#ef4444] text-white text-[10px] font-extrabold flex items-center justify-center absolute -top-1.5 -right-1.5 border border-black/40">${GAME.celebrationMessages.length > 0 ? String(14 + GAME.celebrationMessages.length) : '١٤'}</span>
+              </button>
+
+              <button type="button" onclick="navigate('safari')" class="w-12 h-12 rounded-[13px] bg-gradient-to-b from-sky-400 to-blue-600 flex items-center justify-center text-white shadow cursor-pointer" title="سفاري">
+                <svg class="w-8 h-8" viewBox="0 0 32 32" fill="none">
+                  <circle cx="16" cy="16" r="13" stroke="#fff" stroke-width="1.5"/>
+                  <polygon points="16,6 19,16 16,26 13,16" fill="#fff" opacity="0.25"/>
+                  <polygon points="22,10 17,17 15,15" fill="#ef4444"/>
+                  <polygon points="10,22 15,15 17,17" fill="#fff"/>
+                </svg>
+              </button>
+
+              <button type="button" onclick="navigate('phone')" class="relative w-12 h-12 rounded-[13px] bg-gradient-to-b from-[#4ade80] to-[#16a34a] flex items-center justify-center text-white shadow cursor-pointer">
+                <svg class="w-6 h-6" viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+                <span class="w-4 h-4 rounded-full bg-[#ef4444] text-white text-[10px] font-extrabold flex items-center justify-center absolute -top-1.5 -right-1.5 border border-black/40">٢</span>
+              </button>
+            </div>
+          </div>
+          <div onclick="navigate('lock')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderCalculatorScreen() {
+      const isClearAll = calcState.display === '0' && !calcState.operator;
+      const opBadge = calcState.operator
+        ? `${calcState.prevValue ?? ''} ${calcState.operator}`
+        : 'آخر عملية محفوظة: 15 × 9 = 135';
+
+      return `
+        <div class="relative w-full h-full bg-black text-white flex flex-col justify-between overflow-hidden">
+          <div>
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+            <div class="px-4 pt-3 flex items-center justify-between">
+              <button type="button" onclick="navigate('home')" class="text-xs font-bold text-[#ff9f0a] cursor-pointer">→ الرئيسية</button>
+              <span class="text-[11px] text-zinc-400">الحاسبة</span>
+            </div>
+          </div>
+
+          <div class="px-5 pb-7 flex flex-col justify-end flex-1">
+            <div class="text-left mb-4 px-1" dir="ltr">
+              <div class="text-xs text-zinc-500 h-5 truncate">${opBadge}</div>
+              <div class="text-[52px] leading-tight font-light tracking-tight text-white truncate">
+                ${calcState.display}
+              </div>
+            </div>
+
+            <div class="grid grid-cols-4 gap-2.5" dir="ltr">
+              <button type="button" onclick="calcClear()" class="h-14 rounded-full bg-[#a5a5a5] active:bg-[#d4d4d2] text-black font-bold text-lg cursor-pointer">${isClearAll ? 'AC' : 'C'}</button>
+              <button type="button" onclick="calcToggleSign()" class="h-14 rounded-full bg-[#a5a5a5] active:bg-[#d4d4d2] text-black font-bold text-lg cursor-pointer">+/-</button>
+              <button type="button" onclick="calcPercent()" class="h-14 rounded-full bg-[#a5a5a5] active:bg-[#d4d4d2] text-black font-bold text-lg cursor-pointer">%</button>
+              <button type="button" onclick="calcSetOperator('÷')" class="h-14 rounded-full ${calcState.operator === '÷' ? 'bg-white text-[#ff9f0a]' : 'bg-[#ff9f0a] text-white'} font-bold text-xl cursor-pointer">÷</button>
+
+              <button type="button" onclick="calcInputDigit('7')" class="h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl cursor-pointer">7</button>
+              <button type="button" onclick="calcInputDigit('8')" class="h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl cursor-pointer">8</button>
+              <button type="button" onclick="calcInputDigit('9')" class="h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl cursor-pointer">9</button>
+              <button type="button" onclick="calcSetOperator('×')" class="h-14 rounded-full ${calcState.operator === '×' ? 'bg-white text-[#ff9f0a]' : 'bg-[#ff9f0a] text-white'} font-bold text-xl cursor-pointer">×</button>
+
+              <button type="button" onclick="calcInputDigit('4')" class="h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl cursor-pointer">4</button>
+              <button type="button" onclick="calcInputDigit('5')" class="h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl cursor-pointer">5</button>
+              <button type="button" onclick="calcInputDigit('6')" class="h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl cursor-pointer">6</button>
+              <button type="button" onclick="calcSetOperator('-')" class="h-14 rounded-full ${calcState.operator === '-' ? 'bg-white text-[#ff9f0a]' : 'bg-[#ff9f0a] text-white'} font-bold text-xl cursor-pointer">−</button>
+
+              <button type="button" onclick="calcInputDigit('1')" class="h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl cursor-pointer">1</button>
+              <button type="button" onclick="calcInputDigit('2')" class="h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl cursor-pointer">2</button>
+              <button type="button" onclick="calcInputDigit('3')" class="h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl cursor-pointer">3</button>
+              <button type="button" onclick="calcSetOperator('+')" class="h-14 rounded-full ${calcState.operator === '+' ? 'bg-white text-[#ff9f0a]' : 'bg-[#ff9f0a] text-white'} font-bold text-xl cursor-pointer">+</button>
+
+              <button type="button" onclick="calcInputDigit('0')" class="col-span-2 h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl text-left pl-6 cursor-pointer">0</button>
+              <button type="button" onclick="calcInputDigit('.')" class="h-14 rounded-full bg-[#333333] active:bg-[#737373] text-white font-semibold text-xl cursor-pointer">.</button>
+              <button type="button" onclick="calcEquals()" class="h-14 rounded-full bg-[#ff9f0a] active:bg-[#fcc77c] text-white font-bold text-xl cursor-pointer">=</button>
+            </div>
+          </div>
+
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function getChatsData() {
+      const hasCelebration = GAME.celebrationMessages.length > 0;
+      const lastCeleb = hasCelebration ? GAME.celebrationMessages[GAME.celebrationMessages.length - 1] : null;
+
+      const baseChats = [
+        {
+          id: 'shilla',
+          name: 'شلة الاستراحة',
+          subtitle: 'ماجد، راشد، نواف، يوسف، فهد',
+          time: hasCelebration ? '12:01 ص' : '7:55 ص',
+          preview: lastCeleb
+            ? `${lastCeleb.sender}: ${lastCeleb.text}`
+            : 'ماجد: يا جماعة اللي يلقى هالجوال لا يفتح مجلد الملفات تكفون',
+          pinned: true,
+          badge: GAME.readChats.includes('shilla')
+            ? null
+            : (hasCelebration ? String(GAME.celebrationMessages.length) : '6'),
+          avatar: renderGroupAvatar(),
+          category: 'المجموعات',
+          messages: [
+            { sender: 'راشد', color: 'text-sky-400', text: 'يا شباب الجوال الظاهر طاح منه عند الممشى قبل لا يركب السيارة', time: '7:44 ص', out: false },
+            { sender: 'فهد', color: 'text-emerald-400', text: 'دقيت عليه مرتين يرن بس محد يرد، إن شاء الله يلقاه ولد حلال', time: '7:46 ص', out: false },
+            { sender: 'يوسف', color: 'text-amber-400', text: 'المشكلة مو بالجوال، المشكلة بالملفات اللي فيه لو طاحت بيد أحد بنكون رحنا فيها 😂', time: '7:48 ص', out: false },
+            { sender: 'نواف', color: 'text-purple-400', text: 'لا تخاف مقفل كل شي برموز، بس لا تكتبون التفاصيل هنا احتياط', time: '7:51 ص', out: false },
+            { sender: 'ماجد', color: 'text-rose-400', text: 'يا جماعة اللي يلقى هالجوال لا يفتح مجلد الملفات تكفون، رجّعوه للاستراحة أو دقوا علي', time: '7:55 ص', out: false },
+            ...GAME.celebrationMessages
+          ]
+        },
+        {
+          id: 'rashid',
+          name: 'راشد',
+          subtitle: 'متصل الآن',
+          time: '7:42 ص',
+          preview: 'راشد: الرقمين الأولين من الملاحظة هم آخر رقمين من لوحة سيارتي',
+          pinned: false,
+          badge: GAME.readChats.includes('rashid') ? null : '2',
+          avatar: renderAvatar('ر', 'bg-sky-900', 'text-sky-200'),
+          category: 'المفضلة',
+          messages: [
+            { sender: 'راشد', color: 'text-sky-400', text: 'أقولك، الملاحظة المقفلة اللي فيها إحداثيات الاستراحة غيّرت رمزها أمس', time: '7:38 ص', out: false },
+            { sender: 'أنت', color: 'text-white', text: 'كم حطيته؟ لا تنسى ترسله قبل لا يطفى الجوال', time: '7:39 ص', out: true },
+            { sender: 'راشد', color: 'text-sky-400', text: 'ما بكتبه صريح احتياط .. بس خذها قاعدة:', time: '7:40 ص', out: false },
+            { sender: 'راشد', color: 'text-sky-400', text: 'أول رقمين من اليسار هم آخر رقمين من لوحة سيارتي البيضاء، والرقمين الباقين هم رقم جناح الاستراحة اللي حجزناه (20)', time: '7:42 ص', out: false }
+          ]
+        },
+        {
+          id: 'nawaf',
+          name: 'نواف',
+          subtitle: 'آخر ظهور اليوم 7:35 ص',
+          time: '7:30 ص',
+          preview: 'نواف: تمام وصلت، يعطيك العافية ...',
+          pinned: false,
+          badge: GAME.readChats.includes('nawaf') ? null : '2',
+          avatar: renderAvatar('ن', 'bg-amber-900', 'text-amber-200'),
+          category: 'المفضلة',
+          messages: [
+            { sender: 'نواف', color: 'text-purple-400', text: 'رفعت لك ملفات التجهيز في تطبيق الملفات داخل مجلد (رحلة_الشتاء)', time: '7:26 ص', out: false },
+            { sender: 'نواف', color: 'text-purple-400', text: 'إذا جيت تفتحه، الرمز من ٣ أرقام: الخانة الأولى هي عدد الشباب اللي في القروب (بدونك)، والـخانتين الثانية والثالثة هم يوم الحجز ', time: '7:30 ص', out: false },
+            { sender: 'أنت', color: 'text-white', text: 'تمام وصلت، يعطيك العافية', time: '7:31 ص', out: true }
+          ]
+        },
+        {
+          id: 'majed',
+          name: 'ماجد',
+          subtitle: 'آخر ظهور اليوم 7:56 ص',
+          time: '7:18 ص',
+          preview: 'اي صح لو علقت افتح Terminal',
+          pinned: false,
+          badge: GAME.readChats.includes('majed') ? null : '1',
+          avatar: renderAvatar('م', 'bg-rose-900', 'text-rose-200'),
+          category: 'المفضلة',
+          messages: [
+            { sender: 'ماجد', color: 'text-rose-400', text: 'سمعت إنك نسيت ترتيب خانات الملف الأخير (لا تفتح)', time: '7:15 ص', out: false },
+            { sender: 'ماجد', color: 'text-rose-400', text: 'ترى الفكرة حدها بسيطة لاتعقدها ', time: '7:18 ص', out: false },
+            { sender: 'ماجد', color: 'text-rose-400', text: 'اي صح لو علقت افتح Terminal ', time: '7:18 ص', out: false },
+          ]
+        },
+        {
+          id: 'yousef',
+          name: 'يوسف',
+          subtitle: 'آخر ظهور أمس 11:40 م',
+          time: 'أمس',
+          preview: 'يوسف: ولو، أهم شي ما يحس بشي  عشان نقدر نغتاله',
+          pinned: false,
+          badge: null,
+          readCheck: true,
+          avatar: renderAvatar('ي', 'bg-amber-950', 'text-amber-300'),
+          category: 'المفضلة',
+          messages: [
+            { sender: 'يوسف', color: 'text-amber-400', text: 'مريت المحل وأكدت الحجز، كل شي مضبوط على الموعد بالضبط', time: '11:35 م', out: false },
+            { sender: 'أنت', color: 'text-white', text: 'كفو يا يوسف، ما قصرت والله', time: '11:38 م', out: true },
+            { sender: 'يوسف', color: 'text-amber-400', text: 'ولو، أهم شي ما يحس بشي  عشان نقدر نغتاله', time: '11:40 م', out: false }
+          ]
+        },
+        {
+          id: 'fahad',
+          name: 'فهد',
+          subtitle: 'آخر ظهور أمس 10:15 م',
+          time: 'أمس',
+          preview:'فهد: وبعدين مرينا على الكاميرا وصورنا المجسم على الرخام، شيك على إعدادات الكاميرا والتقويم بتفهم ليش',
+          pinned: false,
+          badge: null,
+          readCheck: true,
+          avatar: renderAvatar('ف', 'bg-emerald-950', 'text-emerald-300'),
+          category: 'المفضلة',
+          messages: [
+            { sender: 'فهد', color: 'text-emerald-400', text: 'ترا صورنا العداد قبل لا نطلع من المحطة، الرقم اللي فيه مهم', time: '10:12 م', out: false },
+            { sender: 'فهد', color: 'text-emerald-400', text: 'وبعدين مرينا على الكاميرا وصورنا المجسم على الرخام، شيك على إعدادات الكاميرا والتقويم بتفهم ليش', time: '10:15 م', out: false }
+          ]
+        }
+      ];
+
+      return baseChats;
+    }
+
+    function openChat(chatId) {
+      GAME.activeChatId = chatId;
+      GAME.screen = 'whatsapp_chat';
+      if (!GAME.readChats.includes(chatId)) {
+        GAME.readChats.push(chatId);
+      }
+      if (chatId === 'shilla') GAME.clues.checkedGroup = true;
+      if (chatId === 'rashid') GAME.clues.checkedRashid = true;
+      if (chatId === 'nawaf') GAME.clues.checkedNawaf = true;
+      if (chatId === 'majed') GAME.clues.checkedMajed = true;
+      renderAll();
+    }
+
+    function renderWhatsAppScreen() {
+      const filters = ['الكل', 'غير مقروءة', 'المفضلة', 'المجموعات'];
+      const chats = getChatsData();
+      const unreadChatsCount = chats.filter(c => Boolean(c.badge)).length;
+
+      const visibleChats = chats.filter(c => {
+        if (GAME.activeWaFilter === 'الكل') return true;
+        if (GAME.activeWaFilter === 'غير مقروءة') return Boolean(c.badge);
+        return c.category === GAME.activeWaFilter;
+      });
+
+      return `
+        <div class="relative w-full h-full bg-[#0b1014] text-white flex flex-col justify-between overflow-hidden">
+          <div class="flex-1 overflow-y-auto no-scrollbar pb-20">
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="px-4 pt-3">
+              <div class="flex items-center justify-between">
+                <h2 class="text-[26px] font-extrabold text-white text-right">الدردشات</h2>
+                <button type="button" onclick="navigate('home')" class="text-xs font-bold text-zinc-400 hover:text-white cursor-pointer">الرئيسية</button>
+              </div>
+
+              <div class="mt-2 rounded-xl bg-[#1f272a] px-3 py-2 flex items-center gap-2 text-zinc-400 text-xs">
+                <svg class="w-4 h-4 shrink-0" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+                <span>بحث</span>
+              </div>
+
+              <div class="mt-2.5 flex items-center gap-1.5 overflow-x-auto no-scrollbar">
+                ${filters.map(f => {
+                  const active = GAME.activeWaFilter === f;
+                  return `
+                    <button
+                      type="button"
+                      onclick="GAME.activeWaFilter = '${f}'; renderAll();"
+                      class="shrink-0 px-3 py-1 rounded-full text-[11px] font-bold transition cursor-pointer ${
+                        active
+                          ? 'bg-[#173b29] text-[#4ade80] border border-[#22c55e]/30'
+                          : 'bg-[#1a2024] text-zinc-300 border border-white/5'
+                      }"
+                    >
+                      ${f}
+                    </button>
+                  `;
+                }).join('')}
+              </div>
+
+              <div onclick="showToast('لا توجد دردشات مؤرشفة مخفية')" class="mt-3 py-1.5 flex items-center gap-3 text-zinc-300 text-xs font-bold cursor-pointer">
+                <svg class="w-4 h-4 text-zinc-400" viewBox="0 0 24 24" fill="currentColor"><path d="M20.54 5.23l-1.39-1.68C18.88 3.21 18.47 3 18 3H6c-.47 0-.88.21-1.16.55L3.46 5.23C3.17 5.57 3 6.02 3 6.5V19c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V6.5c0-.48-.17-.93-.46-1.27zM12 17.5L6.5 12H10v-2h4v2h3.5L12 17.5zM5.12 5l.81-1h12l.94 1H5.12z"/></svg>
+                <span>دردشات مؤرشفة</span>
+              </div>
+            </div>
+
+            <div class="mt-1 divide-y divide-white/5 px-3">
+              ${visibleChats.map(chat => `
+                <div onclick="openChat('${chat.id}')" class="py-2.5 px-1 flex items-center justify-between gap-2.5 hover:bg-white/[0.03] rounded-xl cursor-pointer transition">
+                  <div class="flex items-center gap-2.5 min-w-0">
+                    ${chat.avatar}
+                    <div class="min-w-0 text-right">
+                      <div class="text-[13px] font-bold text-white truncate">${chat.name}</div>
+                      <div class="text-[11.5px] text-zinc-400 truncate flex items-center gap-1 mt-0.5">
+                        ${chat.readCheck ? `<span class="text-sky-400 font-bold text-[10px]">✓✓</span>` : ''}
+                        <span class="truncate">${chat.preview}</span>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="flex flex-col items-end gap-1 shrink-0">
+                    <span class="text-[10.5px] font-semibold ${chat.badge ? 'text-[#25d366]' : 'text-zinc-400'}">${chat.time}</span>
+                    <div class="flex items-center gap-1">
+                      ${chat.pinned ? `<span class="text-[10px] text-zinc-400">📌</span>` : ''}
+                      ${chat.badge ? `<span class="min-w-[18px] h-[18px] px-1 rounded-full bg-[#25d366] text-[#052e16] text-[10px] font-extrabold flex items-center justify-center">${chat.badge}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-[#0b1014]/95 backdrop-blur-md border-t border-white/10 pt-2 pb-5 px-2 grid grid-cols-5 text-center">
+            <button type="button" onclick="showToast('التحديثات: لا توجد حالات جديدة')" class="flex flex-col items-center gap-0.5 text-zinc-400 text-[10px] font-bold cursor-pointer">
+              <span class="w-5 h-5 rounded-full border border-dashed border-zinc-400 flex items-center justify-center text-[9px]">◎</span>
+              <span>التحديثات</span>
+            </button>
+            <button type="button" onclick="showToast('لايمكن الاتصال حالياً')" class="text-xs text-zinc-400 bg-white/5 px-2.5 py-1 rounded-full cursor-pointer" title="الاتصال">📞</button>
+            <button type="button" onclick="openChat('shilla')" class="flex flex-col items-center gap-0.5 text-zinc-400 text-[10px] font-bold cursor-pointer">
+              <span>👥</span>
+              <span>المجتمعات</span>
+            </button>
+            <button type="button" class="flex flex-col items-center gap-0.5 text-white text-[10px] font-extrabold">
+              <span class="relative">
+                💬
+                ${unreadChatsCount > 0 ? `<span class="px-1 rounded-full bg-[#25d366] text-[#052e16] text-[8.5px] font-extrabold flex items-center justify-center absolute -top-1.5 -right-2.5">${unreadChatsCount}</span>` : ''}
+              </span>
+              <span>الدردشات</span>
+            </button>
+            <button type="button" onclick="showToast('حساب الجهاز: رقم محلي غير مسجل باسم')" class="flex flex-col items-center gap-0.5 text-zinc-400 text-[10px] font-bold cursor-pointer">
+              <span class="w-5 h-5 rounded-full bg-zinc-700 text-white text-[10px] flex items-center justify-center">؟</span>
+              <span>أنت</span>
+            </button>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderWhatsAppChatScreen() {
+      const chats = getChatsData();
+      const chat = chats.find(c => c.id === GAME.activeChatId) || chats[0];
+
+      return `
+        <div class="relative w-full h-full bg-[#0b1014] text-white flex flex-col justify-between overflow-hidden">
+          <div class="bg-[#12191f] border-b border-white/10">
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+            <div class="px-3 py-2 flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                <button type="button" onclick="navigate('whatsapp')" class="text-[#25d366] font-extrabold text-sm px-1.5 py-1 cursor-pointer">→</button>
+                ${chat.avatar}
+                <div class="min-w-0 text-right">
+                  <div class="text-[13px] font-extrabold text-white truncate">${chat.name}</div>
+                  <div class="text-[10px] text-zinc-400 truncate">${chat.subtitle}</div>
+                </div>
+              </div>
+              <button type="button" onclick="event.stopPropagation(); showToast('ما يمدي الاتصال حالياً');" class="text-xs text-zinc-400 bg-white/5 px-2.5 py-1 rounded-full cursor-pointer" title="الاتصال">📞</button>
+            </div>
+          </div>
+
+          <div class="flex-1 overflow-y-auto no-scrollbar px-3 py-3 space-y-2.5 bg-[#090d10]">
+            <div class="text-center">
+              <span class="px-2.5 py-1 rounded-lg bg-[#182229] text-[10px] text-zinc-400 font-semibold">اليوم</span>
+            </div>
+
+            ${chat.messages.map(m => `
+              <div class="flex flex-col ${m.out ? 'items-start' : 'items-end'}">
+                <div class="max-w-[84%] rounded-2xl px-3 py-2 shadow ${
+                  m.out
+                    ? 'bg-[#144d37] text-white rounded-tl-sm'
+                    : 'bg-[#1c2429] text-zinc-100 rounded-tr-sm border border-white/5'
+                }">
+                  ${!m.out ? `<div class="text-[11px] font-extrabold ${m.color} mb-0.5 text-right">${m.sender}</div>` : ''}
+                  <p class="text-[12px] leading-relaxed text-right">${m.text}</p>
+                  <div class="text-[9.5px] text-white/50 mt-1 text-left" dir="ltr">${m.time} ${m.out ? '✓✓' : ''}</div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="bg-[#12191f] border-t border-white/10 px-3 pt-2 pb-6 flex items-center gap-2">
+            <div class="flex-1 rounded-full bg-[#1f272a] px-3.5 py-2 text-[11px] text-zinc-400 text-right">
+              لا يمكنك الإرسال (الجهاز مقفل على الوضع الآمن)
+            </div>
+            <button type="button" onclick="navigate('whatsapp')" class="px-3 py-1.5 rounded-full bg-[#25d366] text-black text-xs font-extrabold cursor-pointer">رجوع</button>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderNotesScreen() {
+      const notes = [
+        {
+          id: 'note1',
+          title: 'تذكير سريع قبل الطلعة',
+          date: 'اليوم ٧:١٠ ص',
+          locked: false,
+          preview: 'لا تنسى تقفل المجلد قبل ما توصل، والرموز موزعة...'
+        },
+        {
+          id: 'note_secret',
+          title: 'إحداثيات الاستراحة وتوزيع الرموز',
+          date: 'أمس ١١:٥٠ م',
+          locked: !GAME.locks.noteSecret.unlocked,
+          preview: GAME.locks.noteSecret.unlocked
+            ? 'تم فتح الملاحظة — تفاصيل الخانات بالداخل'
+            : 'مقفلة برمز مكوّن من ٤ أرقام (راجع محادثة راشد )'
+        },
+        {
+          id: 'note2',
+          title: 'قائمة الأغراض الناقصة',
+          date: 'الأحد ٩:٢٠ م',
+          locked: false,
+          preview: 'فحم، ثلج، شواحن إضافية، ظرف أبيض...'
+        }
+      ];
+
+      return `
+        <div class="relative w-full h-full bg-[#0f0f12] text-white flex flex-col justify-between overflow-hidden">
+          <div class="flex-1 overflow-y-auto no-scrollbar pb-16">
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="px-4 pt-3 flex items-center justify-between">
+              <h2 class="text-[26px] font-extrabold text-white">الملاحظات</h2>
+              <button type="button" onclick="navigate('home')" class="text-xs font-bold text-[#facc15] cursor-pointer">الرئيسية</button>
+            </div>
+
+            <div class="mt-3 px-4 space-y-2.5">
+              ${notes.map(n => `
+                <div onclick="openNote('${n.id}')" class="cursor-pointer rounded-2xl bg-[#1c1c1f] hover:bg-[#252529] border border-white/10 p-3.5 transition">
+                  <div class="flex items-center justify-between gap-2">
+                    <div class="text-[13.5px] font-extrabold text-white flex items-center gap-1.5">
+                      ${n.locked ? '<span>🔒</span>' : '<span>📝</span>'}
+                      <span>${n.title}</span>
+                    </div>
+                    <span class="text-[10px] text-zinc-400 shrink-0">${n.date}</span>
+                  </div>
+                  <p class="text-[11.5px] text-zinc-400 mt-1 leading-snug">${n.preview}</p>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function openNote(noteId) {
+      GAME.activeNoteId = noteId;
+      GAME.screen = 'note_detail';
+      if (noteId === 'note1') GAME.clues.checkedNote1 = true;
+      if (noteId === 'note2') GAME.clues.checkedNote2 = true;
+      renderAll();
+    }
+
+    function unlockSecretNote() {
+      const val = (GAME.locks.noteSecret.input || '').trim();
+      if (val === GAME.locks.noteSecret.code) {
+        GAME.locks.noteSecret.unlocked = true;
+        GAME.locks.noteSecret.error = '';
+        SFX.playUnlock();
+        showToast('تم فتح الملاحظة بنجاح!');
+      } else {
+        GAME.locks.noteSecret.error = 'الرمز غير صحيح. راجع كلام راشد.';
+      }
+      renderAll();
+    }
+
+    function renderNoteDetailScreen() {
+      const id = GAME.activeNoteId;
+
+      if (id === 'note_secret' && !GAME.locks.noteSecret.unlocked) {
+        return `
+          <div class="relative w-full h-full bg-[#0f0f12] text-white flex flex-col justify-between overflow-hidden">
+            <div>
+              ${renderStatusBar()}
+              <div class="dynamic-island"><span class="island-lens"></span></div>
+              <div class="px-4 pt-3 flex items-center justify-between">
+                <button type="button" onclick="navigate('notes')" class="text-xs font-bold text-[#facc15] cursor-pointer">→ الملاحظات</button>
+                <span class="text-xs text-zinc-400">ملاحظة مقفلة</span>
+              </div>
+
+              <div class="mt-10 px-5 text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-amber-500/15 border border-amber-400/30 flex items-center justify-center text-2xl">🔒</div>
+                <div>
+                  <h3 class="text-base font-extrabold text-white">إحداثيات الاستراحة وتوزيع الرموز</h3>
+                  <p class="text-xs text-zinc-400 mt-1">أدخل رمز الملاحظة (٤ أرقام)</p>
+                </div>
+
+                <input
+                  type="text"
+                  maxlength="4"
+                  inputmode="numeric"
+                  dir="ltr"
+                  value="${GAME.locks.noteSecret.input}"
+                  oninput="GAME.locks.noteSecret.input = this.value"
+                  placeholder="••••"
+                  class="w-44 mx-auto block text-center tracking-[0.5em] text-xl font-extrabold bg-[#1c1c1f] border border-white/15 rounded-xl py-2.5 text-white focus:outline-none focus:border-[#facc15]"
+                />
+
+                ${GAME.locks.noteSecret.error ? `<p class="text-[11px] text-rose-400 font-semibold">${GAME.locks.noteSecret.error}</p>` : ''}
+
+                <button type="button" onclick="unlockSecretNote()" class="px-6 py-2.5 rounded-xl bg-[#facc15] text-black font-extrabold text-xs cursor-pointer">
+                  فتح الملاحظة
+                </button>
+              </div>
+            </div>
+            <div onclick="navigate('home')" class="home-indicator"></div>
+          </div>
+        `;
+      }
+
+      let title = '';
+      let contentHtml = '';
+
+      if (id === 'note1') {
+        title = 'تذكير سريع قبل الطلعة';
+        contentHtml = `
+          <p class="text-xs text-zinc-300 leading-relaxed">
+            ١- لا تكتب الرموز كاملة في مكان واحد أبداً.
+          </p>
+          <p class="text-xs text-zinc-300 leading-relaxed mt-2">
+            ٢- راشد معه مفتاح الملاحظة المقفلة، ونواف معه طريقة فتح مجلد (رحلة_الشتاء) في الملفات.
+          </p>
+          <p class="text-xs text-zinc-300 leading-relaxed mt-2">
+            ٣- ماجد يعرف ترتيب خانات الملف الأخير (لا تفتح)، لا أحد يفتحه قبل وقته!
+          </p>
+        `;
+      } else if (id === 'note2') {
+        title = 'قائمة الأغراض الناقصة';
+        contentHtml = `
+          <p class="text-xs text-zinc-300 leading-relaxed">• فحم وولاعة</p>
+          <p class="text-xs text-zinc-300 leading-relaxed mt-1.5">• ثلج ومشروبات باردة</p>
+          <p class="text-xs text-zinc-300 leading-relaxed mt-1.5">• شاحن متنقل (البطارية ما تصمل)</p>
+          <p class="text-xs text-zinc-300 leading-relaxed mt-1.5">• ظرف أبيض مكتوب عليه من برا: "يُفتح بعد ١٢:٠٠ ص"</p>
+        `;
+      } else {
+        title = 'إحداثيات الاستراحة وتوزيع الرموز';
+        contentHtml = `
+          <div class="rounded-xl bg-amber-500/10 border border-amber-400/25 p-3 space-y-2 text-xs text-zinc-200 leading-relaxed">
+            <div class="font-extrabold text-amber-300">توزيع خانات الملف الأخير (لا تفتح):</div>
+            <p>• الرمز مكون من ٤ خانات بصيغة شهر ثم يوم (MMDD).</p>
+            <p>• خانة الشهر (أول رقمين من اليسار) = (رقم الشهر التاسع).</p>
+            <p>• خانة اليوم (آخر رقمين من اليمين) = نفس اليوم المسجل في التقويم وفي عداد الكاميرا.</p>
+            <p class="text-zinc-400 pt-1 border-t border-white/10">ملاحظة لنواف: عددنا في القروب بدون صاحب الجوال هو ٥ أشخاص.</p>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="relative w-full h-full bg-[#0f0f12] text-white flex flex-col justify-between overflow-hidden">
+          <div class="flex-1 overflow-y-auto no-scrollbar pb-16">
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+            <div class="px-4 pt-3 flex items-center justify-between">
+              <button type="button" onclick="navigate('notes')" class="text-xs font-bold text-[#facc15] cursor-pointer">→ الملاحظات</button>
+              <span class="text-[11px] text-zinc-400">مفتوحة</span>
+            </div>
+
+            <div class="px-4 pt-4">
+              <h3 class="text-lg font-extrabold text-white mb-3">${title}</h3>
+              ${contentHtml}
+            </div>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function svgDataUri(svgMarkup) {
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svgMarkup.trim())}`;
+    }
+
+    /**
+     * ٥. شاشة الصور — المكتبة
+     */
+    function getPhotosList() {
+      return [
+        {
+          id: 'p1',
+          title: 'سيارة راشد البيضاء',
+          date: 'أمس • 4:15 م',
+          caption: 'لوحة السيارة: أ ب ج 3148  ',
+          imageUrl: svgDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <defs>
+                <linearGradient id="sky1" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#38bdf8"/>
+                  <stop offset="65%" stop-color="#bae6fd"/>
+                  <stop offset="65%" stop-color="#52525b"/>
+                  <stop offset="100%" stop-color="#27272a"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="400" fill="url(#sky1)"/>
+              <rect x="65" y="190" width="270" height="72" rx="22" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+              <path d="M115 190 L145 142 L255 142 L288 190 Z" fill="#e2e8f0" stroke="#94a3b8" stroke-width="2.5"/>
+              <path d="M126 184 L151 150 L196 150 L196 184 Z" fill="#1e293b"/>
+              <path d="M204 150 L249 150 L276 184 L204 184 Z" fill="#1e293b"/>
+              <circle cx="122" cy="264" r="34" fill="#09090b" stroke="#71717a" stroke-width="5"/>
+              <circle cx="122" cy="264" r="16" fill="#d4d4d8"/>
+              <circle cx="278" cy="264" r="34" fill="#09090b" stroke="#71717a" stroke-width="5"/>
+              <circle cx="278" cy="264" r="16" fill="#d4d4d8"/>
+              <rect x="155" y="218" width="90" height="24" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              <text x="200" y="235" text-anchor="middle" font-family="monospace" font-size="14" font-weight="bold" fill="#0f172a">ABJ 3148</text>
+            </svg>
+          `),
+          art: `<div class="w-full h-full bg-zinc-800 p-2 flex flex-col justify-between relative"></div>`
+        },
+        {
+          id: 'p2',
+          title: 'توصيلات الإضاءة',
+          date: 'أمس • 5:02 م',
+          caption: 'تجهيز إضاءة الجلسة الخارجية قبل المغرب',
+          imageUrl: svgDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#c8b296"/>
+              <rect x="115" y="85" width="76" height="115" rx="8" fill="#0369a1" stroke="#0c4a6e" stroke-width="4"/>
+              <rect x="175" y="210" width="105" height="68" rx="8" fill="#f5f5f4" stroke="#a8a29e" stroke-width="3"/>
+              <path d="M35 65 Q175 265 365 95" stroke="#ef4444" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <path d="M60 335 Q215 65 370 285" stroke="#eab308" stroke-width="8" fill="none" stroke-linecap="round"/>
+              <path d="M45 170 Q200 35 340 335" stroke="#2563eb" stroke-width="8" fill="none" stroke-linecap="round"/>
+            </svg>
+          `),
+          art: `<div class="w-full h-full bg-[#c8b296]"></div>`
+        },
+        {
+          id: 'p3',
+          title: 'مخطط الطريق',
+          date: 'أمس • 5:40 م',
+          caption: 'مسار الوصول للاستراحة ',
+          imageUrl: svgDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#231f1b"/>
+              <rect x="135" y="55" width="225" height="155" rx="14" fill="#e0f2fe" stroke="#334155" stroke-width="4"/>
+              <path d="M135 125 L360 105" stroke="#facc15" stroke-width="10"/>
+              <path d="M235 55 L255 210" stroke="#ffffff" stroke-width="8"/>
+              <rect x="45" y="185" width="185" height="145" rx="16" fill="#18181b" stroke="#71717a" stroke-width="4"/>
+              <path d="M65 290 Q135 225 205 250" stroke="#38bdf8" stroke-width="7" stroke-dasharray="10 8" fill="none"/>
+              <circle cx="205" cy="250" r="10" fill="#f43f5e" stroke="#ffffff" stroke-width="3"/>
+            </svg>
+          `),
+          art: `<div class="w-full h-full bg-[#2b231b]"></div>`
+        },
+        {
+          id: 'p4',
+          title: 'جلسة بلوت وشطرنج',
+          date: 'أمس • 8:10 م',
+          caption: 'تحدي يوسف وفهد أمس بالليل',
+          imageUrl: svgDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#d6c3ad"/>
+              <g transform="translate(50,50)">
+                <rect width="300" height="300" rx="10" fill="#5c3a21" stroke="#3b2312" stroke-width="6"/>
+                <g fill="#f3e5d0">
+                  <rect x="12" y="12" width="69" height="69"/><rect x="150" y="12" width="69" height="69"/>
+                  <rect x="81" y="81" width="69" height="69"/><rect x="219" y="81" width="69" height="69"/>
+                  <rect x="12" y="150" width="69" height="69"/><rect x="150" y="150" width="69" height="69"/>
+                  <rect x="81" y="219" width="69" height="69"/><rect x="219" y="219" width="69" height="69"/>
+                </g>
+              </g>
+            </svg>
+          `),
+          art: `<div class="w-full h-full bg-[#d6c3ad]"></div>`
+        },
+        {
+          id: 'p5',
+          title: 'عداد الوقود والرحلة',
+          date: 'أمس • 10:14 م',
+          caption: 'المسافة المتبقية: 15 كم — التاريخ المسجل: 15/12',
+          imageUrl: svgDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#09090b"/>
+              <rect x="42" y="85" width="316" height="230" rx="28" fill="#18181b" stroke="#3f3f46" stroke-width="5"/>
+              <text x="200" y="145" text-anchor="middle" font-family="monospace" font-size="24" font-weight="bold" fill="#facc15">TRIP METER</text>
+              <text x="200" y="218" text-anchor="middle" font-family="monospace" font-size="56" font-weight="bold" fill="#ffffff">15 KM</text>
+              <text x="200" y="268" text-anchor="middle" font-family="monospace" font-size="22" fill="#a1a1aa">DATE: 15 / 12</text>
+            </svg>
+          `),
+          art: `<div class="w-full h-full bg-zinc-900"></div>`
+        },
+        {
+          id: 'p6',
+          title: 'تجهيز الطاولة',
+          date: 'أمس • 11:05 م',
+          caption: 'ترتيب المكان قبل ما يوصل صاحب الشأن',
+          imageUrl: svgDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <defs>
+                <linearGradient id="night6" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#0f172a"/>
+                  <stop offset="60%" stop-color="#312e81"/>
+                  <stop offset="100%" stop-color="#451a03"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="400" fill="url(#night6)"/>
+              <circle cx="95" cy="95" r="4" fill="#fde047"/><circle cx="310" cy="75" r="3" fill="#fde047"/><circle cx="260" cy="135" r="3.5" fill="#fde047"/>
+              <rect x="75" y="230" width="250" height="105" rx="18" fill="#18181b" stroke="#60a5fa" stroke-width="3"/>
+              <circle cx="155" cy="272" r="16" fill="#fef3c7" opacity="0.85"/>
+              <circle cx="245" cy="272" r="16" fill="#fef3c7" opacity="0.85"/>
+            </svg>
+          `),
+          art: `<div class="w-full h-full bg-indigo-950"></div>`
+        },
+        {
+          id: 'p7',
+          title: 'حسبة القطّة',
+          date: 'أمس • 11:22 م',
+          caption: 'تقسيم التكاليف على الشباب ',
+          imageUrl: svgDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#e7e5e4"/>
+              <rect x="110" y="55" width="180" height="290" rx="26" fill="#27272a" stroke="#52525b" stroke-width="4"/>
+              <rect x="132" y="80" width="136" height="68" rx="10" fill="#bbf7d0"/>
+              <text x="200" y="124" text-anchor="middle" font-family="monospace" font-size="30" font-weight="bold" fill="#052e16">135</text>
+              <g fill="#71717a">
+                <circle cx="152" cy="182" r="18"/><circle cx="200" cy="182" r="18"/><circle cx="248" cy="182" r="18"/>
+                <circle cx="152" cy="232" r="18"/><circle cx="200" cy="232" r="18"/><circle cx="248" cy="232" r="18"/>
+                <circle cx="152" cy="282" r="18"/><circle cx="200" cy="282" r="18"/>
+              </g>
+              <circle cx="248" cy="282" r="18" fill="#f59e0b"/>
+            </svg>
+          `),
+          art: `<div class="w-full h-full bg-stone-200"></div>`
+        },
+        {
+          id: 'p8',
+          title: 'غروب الواحة',
+          date: 'الأحد • 5:18 م',
+          caption: 'صورة من الممشى قبل غروب الشمس',
+          imageUrl: svgDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <defs>
+                <linearGradient id="sunset8" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0%" stop-color="#78350f"/>
+                  <stop offset="45%" stop-color="#ea580c"/>
+                  <stop offset="75%" stop-color="#fbbf24"/>
+                  <stop offset="100%" stop-color="#451a03"/>
+                </linearGradient>
+              </defs>
+              <rect width="400" height="400" fill="url(#sunset8)"/>
+              <circle cx="200" cy="235" r="58" fill="#fef08a"/>
+              <path d="M0 285 Q200 250 400 285 L400 400 L0 400 Z" fill="#291507"/>
+            </svg>
+          `),
+          art: `<div class="w-full h-full bg-orange-600"></div>`
+        },
+        {
+          id: 'p9',
+          title: 'عشاء الشباب',
+          date: 'الأحد • 10:45 م',
+          imageUrl: svgDataUri(`
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+              <rect width="400" height="400" fill="#fef3c7"/>
+              <circle cx="200" cy="205" r="115" fill="#ffffff" stroke="#d97706" stroke-width="6"/>
+              <circle cx="200" cy="205" r="82" fill="#fde68a"/>
+              <circle cx="172" cy="185" r="14" fill="#dc2626"/>
+              <circle cx="228" cy="195" r="14" fill="#16a34a"/>
+              <circle cx="195" cy="235" r="16" fill="#ea580c"/>
+              <text x="200" y="75" text-anchor="middle" font-family="sans-serif" font-size="28" font-weight="bold" fill="#991b1b">عشاء الاستراحة</text>
+            </svg>
+          `),
+          art: `<div class="w-full h-full bg-amber-100"></div>`
+        }
+      ];
+    }
+
+    function renderPhotoMedia(photo, extraClass = '') {
+      if (photo.imageUrl && photo.imageUrl.trim() !== '') {
+        return `
+          <img
+            src="${photo.imageUrl}"
+            alt="${photo.title}"
+            loading="lazy"
+            onerror="this.style.display='none'; if (this.nextElementSibling) this.nextElementSibling.style.display='flex';"
+            class="w-full h-full object-cover ${extraClass}"
+          />
+          <div class="hidden w-full h-full ${extraClass}">${photo.art}</div>
+        `;
+      }
+      return photo.art;
+    }
+
+    function renderPhotosScreen() {
+      const tiles = getPhotosList();
+
+      return `
+        <div class="relative w-full h-full bg-black text-white flex flex-col justify-between overflow-hidden">
+          <div class="flex-1 overflow-y-auto no-scrollbar pb-20">
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="px-4 pt-2 flex items-baseline justify-between">
+              <span class="text-xs text-zinc-400 font-semibold">${tiles.length} صور</span>
+              <h2 class="text-[22px] font-extrabold text-white">المكتبة</h2>
+            </div>
+
+            <div class="mt-2 px-1 grid grid-cols-3 gap-1">
+              ${tiles.map(tile => `
+                <button
+                  type="button"
+                  onclick="GAME.activePhotoId = '${tile.id}'; GAME.clues.checkedPhotoExif = true; navigate('photo_detail');"
+                  class="aspect-square w-full overflow-hidden bg-zinc-900 focus:outline-none cursor-pointer hover:opacity-90 transition"
+                >
+                  ${renderPhotoMedia(tile)}
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="absolute bottom-5 left-1/2 -translate-x-1/2 z-30 rounded-full bg-zinc-800/90 backdrop-blur-md border border-white/10 p-1 flex items-center gap-1 text-[11px] font-bold">
+            <button type="button" onclick="navigate('home')" class="px-3 py-1 rounded-full text-zinc-300 hover:text-white cursor-pointer">الرئيسية</button>
+            <button type="button" class="px-3.5 py-1 rounded-full bg-zinc-600 text-white font-extrabold">كل الصور</button>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderPhotoDetailScreen() {
+      const tiles = getPhotosList();
+      const photo = tiles.find(p => p.id === GAME.activePhotoId) || tiles[0];
+
+      return `
+        <div class="relative w-full h-full bg-black text-white flex flex-col justify-between overflow-hidden">
+          <div>
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+            <div class="px-4 pt-3 flex items-center justify-between">
+              <button type="button" onclick="navigate('photos')" class="text-xs font-bold text-sky-400 cursor-pointer">→ المكتبة</button>
+              <span class="text-[11px] text-zinc-400">${photo.date}</span>
+            </div>
+          </div>
+
+          <div class="px-4 flex flex-col items-center gap-4">
+            <div class="w-56 h-56 rounded-2xl overflow-hidden border border-white/15 shadow-2xl">
+              ${renderPhotoMedia(photo)}
+            </div>
+            <div class="w-full rounded-2xl bg-[#16161a] border border-white/10 p-3.5 text-right">
+              <div class="text-sm font-extrabold text-white">${photo.title}</div>
+              <p class="text-xs text-zinc-300 mt-1 leading-relaxed">${photo.caption}</p>
+            </div>
+          </div>
+
+          <div class="pb-7 text-center">
+            <button type="button" onclick="navigate('photos')" class="px-4 py-1.5 rounded-full bg-white/10 text-xs font-bold text-white cursor-pointer">إغلاق المعاينة</button>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderCameraScreen() {
+      const zooms = ['٣', '٢', '1x', '.5'];
+      const modes = ['بانوراما', 'بورتريه', 'صورة', 'فيديو', 'سينمائي', 'حركة'];
+
+      return `
+        <div class="relative w-full h-full bg-black text-white flex flex-col justify-between overflow-hidden">
+          <div class="pt-11 px-4 pb-2 flex items-center justify-between text-xs font-bold bg-black">
+            <button
+              type="button"
+              onclick="GAME.flashActive = !GAME.flashActive; renderAll(); showToast(GAME.flashActive ? 'الفلاش مفعل' : 'الفلاش متوقف');"
+              class="w-8 h-8 rounded-full flex items-center justify-center cursor-pointer ${GAME.flashActive ? 'text-amber-400' : 'text-white/70'}"
+              title="الفلاش"
+            >
+              ⚡
+            </button>
+            <span class="text-white/85">◎</span>
+            <span class="w-6 h-6 rounded-full bg-white/15 flex items-center justify-center text-[11px]">^</span>
+            <div class="text-center leading-tight">
+              <div class="text-[11px] font-extrabold tracking-wide">RAW</div>
+              <div class="text-[9.5px] text-white/80">تاريخ 15</div>
+            </div>
+            <span class="w-6 h-6 rounded-full border border-white/60 flex items-center justify-center text-[10px]">⊘</span>
+          </div>
+
+          <div class="relative flex-1 mx-0.5 rounded-2xl overflow-hidden marble-floor flex items-center justify-center">
+            <div class="absolute top-0 inset-x-0 h-14 bg-gradient-to-b from-amber-100/70 to-transparent pointer-events-none"></div>
+
+            <button
+              type="button"
+              onclick="showToast('بيانات اللقطة: ISO 100 • يوم 15 • الشهر المخفي في الملاحظة المقفلة')"
+              class="relative z-10 mt-6 flex flex-col items-center cursor-pointer focus:outline-none group"
+            >
+              <svg class="w-36 h-44 drop-shadow-[0_14px_12px_rgba(0,0,0,0.45)] group-hover:scale-105 transition-transform" viewBox="0 0 180 210" fill="none">
+                <ellipse cx="92" cy="182" rx="42" ry="11" fill="rgba(0,0,0,0.32)"/>
+                <path d="M95 58 C115 24, 136 32, 132 76" stroke="#18181b" stroke-width="3.2" stroke-linecap="round"/>
+                <path d="M112 72 C132 72, 140 88, 134 106 L124 128" stroke="#1f2024" stroke-width="14" stroke-linecap="round" stroke-linejoin="round"/>
+                <polygon points="118,124 130,124 124,145" fill="#27272a"/>
+                <ellipse cx="92" cy="64" rx="18" ry="15" fill="#18181b"/>
+                <path d="M77 64 Q92 70 107 64" stroke="#3f3f46" stroke-width="2"/>
+                <path d="M64 82 Q92 72 118 84 L112 134 L70 132 Z" fill="#141417"/>
+                <ellipse cx="66" cy="92" rx="13" ry="15" fill="#1c1d21"/>
+                <path d="M68 104 L56 132 L78 142" stroke="#18181b" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>
+                <ellipse cx="86" cy="154" rx="28" ry="14" fill="#121215"/>
+                <rect x="64" y="132" width="44" height="22" rx="8" fill="#191a1e"/>
+                <circle cx="88" cy="102" r="8" stroke="#2e2f36" stroke-width="1.5"/>
+                <line x1="74" y1="118" x2="106" y2="118" stroke="#2e2f36" stroke-width="1.5"/>
+              </svg>
+            </button>
+
+            <div class="absolute bottom-3 left-1/2 -translate-x-1/2 z-20 flex items-center gap-1.5 bg-black/45 backdrop-blur-md px-2 py-1 rounded-full">
+              ${zooms.map(z => {
+                const isActive = GAME.activeZoom === z;
+                return `
+                  <button
+                    type="button"
+                    onclick="GAME.activeZoom = '${z}'; renderAll();"
+                    class="w-7 h-7 rounded-full text-[11px] font-extrabold flex items-center justify-center transition cursor-pointer ${
+                      isActive ? 'bg-black/80 text-[#facc15] border border-[#facc15]/40' : 'text-white/90 hover:bg-white/10'
+                    }"
+                  >
+                    ${z}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <span class="absolute top-2 left-2 w-4 h-4 border-t-2 border-l-2 border-white/60"></span>
+            <span class="absolute top-2 right-2 w-4 h-4 border-t-2 border-r-2 border-white/60"></span>
+            <span class="absolute bottom-2 left-2 w-4 h-4 border-b-2 border-l-2 border-white/60"></span>
+            <span class="absolute bottom-2 right-2 w-4 h-4 border-b-2 border-r-2 border-white/60"></span>
+          </div>
+
+          <div class="bg-black pt-2.5 pb-6 px-4 space-y-3">
+            <div class="flex items-center justify-between gap-2 text-[11px] font-bold overflow-x-auto no-scrollbar px-1">
+              ${modes.map(m => `
+                <button
+                  type="button"
+                  onclick="GAME.activeCameraMode = '${m}'; renderAll();"
+                  class="shrink-0 cursor-pointer transition ${GAME.activeCameraMode === m ? 'text-[#facc15] font-extrabold' : 'text-white/85'}"
+                >
+                  ${m}
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="flex items-center justify-between px-3">
+              <button type="button" onclick="navigate('photos')" class="w-10 h-10 rounded-md overflow-hidden border border-white/30 bg-zinc-800 cursor-pointer">
+                <div class="w-full h-full bg-gradient-to-tr from-amber-900 via-zinc-700 to-sky-900 flex items-center justify-center text-[9px] font-bold">
+                  صور
+                </div>
+              </button>
+
+              <button
+                type="button"
+                onclick="showToast('تم حفظ لقطة RAW • يوم 15')"
+                class="w-16 h-16 rounded-full border-[3.5px] border-white p-1 flex items-center justify-center active:scale-95 transition cursor-pointer"
+              >
+                <span class="w-full h-full rounded-full bg-white block"></span>
+              </button>
+
+              <button type="button" onclick="navigate('home')" class="w-10 h-10 rounded-full bg-zinc-800 flex items-center justify-center text-white text-xs font-bold cursor-pointer">
+                خروج
+              </button>
+            </div>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderFilesScreen() {
+      return `
+        <div class="relative w-full h-full bg-black text-white flex flex-col justify-between overflow-hidden">
+          <div class="flex-1 overflow-y-auto no-scrollbar pb-20">
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="px-4 pt-3 flex items-center justify-between">
+              <button type="button" onclick="navigate('home')" class="w-7 h-7 rounded-full border border-[#38bdf8] text-[#38bdf8] flex items-center justify-center text-xs font-extrabold cursor-pointer">
+                •••
+              </button>
+              <button type="button" onclick="navigate('home')" class="text-xs font-bold text-[#38bdf8] cursor-pointer">الرئيسية</button>
+            </div>
+
+            <div class="px-4 mt-2">
+              <h2 class="text-[28px] font-extrabold text-white text-right">الحديثة</h2>
+
+              <div class="mt-2.5 rounded-xl bg-[#1c1c1e] px-3 py-2 flex items-center justify-between text-zinc-400 text-xs">
+                <span>بحث</span>
+                <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              </div>
+            </div>
+
+            <div class="mt-4 px-4 divide-y divide-white/10">
+              <div onclick="GAME.activeFileId = 'trip'; navigate('file_detail');" class="py-3 flex items-center justify-between gap-3 hover:bg-white/[0.03] rounded-xl px-1 cursor-pointer transition">
+                <div class="text-right">
+                  <div class="text-[14px] font-bold text-white flex items-center gap-1.5">
+                    <span>رحلة_الشتاء</span>
+                    <span class="text-xs">${GAME.locks.folderTrip.unlocked ? '🔓' : '🔒'}</span>
+                  </div>
+                  <div class="text-[11.5px] text-zinc-400 mt-0.5">
+                    ${GAME.locks.folderTrip.unlocked ? 'مفتوح • ٣ عناصر بالداخل' : 'أمس - محمي برمز من ٣ خانات'}
+                  </div>
+                </div>
+                <div class="w-12 h-9 rounded-md bg-gradient-to-b from-[#38bdf8] to-[#0284c7] flex items-center justify-center shrink-0 shadow">
+                  <div class="w-10 h-7 rounded-[4px] bg-[#38bdf8] border-t border-white/30"></div>
+                </div>
+              </div>
+
+              <div onclick="GAME.activeFileId = 'final'; navigate('file_detail');" class="py-3 flex items-center justify-between gap-3 hover:bg-white/[0.03] rounded-xl px-1 cursor-pointer transition">
+                <div class="text-right">
+                  <div class="text-[14px] font-bold text-white">لا تفتح</div>
+                  <div class="text-[11.5px] text-zinc-400 mt-0.5">
+                    ${GAME.locks.finalVault.unlocked ? 'تم الفتح • اضغط للعرض' : 'اليوم ١:٥٨ ص - ١٢ ك.ب'}
+                  </div>
+                </div>
+                <div class="w-12 h-12 rounded-xl bg-[#2b0909] border border-red-900/50 flex items-center justify-center text-[#ef4444] shrink-0">
+                  <svg class="w-5 h-5" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                  </svg>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-[#121214]/95 backdrop-blur-md border-t border-white/10 pt-2 pb-5 px-6 flex items-center justify-around text-center">
+            <button type="button" onclick="navigate('home')" class="flex flex-col items-center gap-0.5 text-zinc-400 text-[10.5px] font-bold cursor-pointer">
+              <span class="text-base">📁</span>
+              <span>تصفح</span>
+            </button>
+            <button type="button" onclick="showToast('المجلد مشترك مع أعضاء شلة الاستراحة فقط')" class="flex flex-col items-center gap-0.5 text-zinc-400 text-[10.5px] font-bold cursor-pointer">
+              <span class="text-base">📂</span>
+              <span>مشترك</span>
+            </button>
+            <button type="button" class="flex flex-col items-center gap-0.5 text-[#38bdf8] text-[10.5px] font-extrabold">
+              <span class="text-base">🕒</span>
+              <span>الحديثة</span>
+            </button>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function unlockTripFolder() {
+      const val = (GAME.locks.folderTrip.input || '').trim();
+      if (val === GAME.locks.folderTrip.code) {
+        GAME.locks.folderTrip.unlocked = true;
+        GAME.locks.folderTrip.error = '';
+        GAME.clues.unlockedArchive = true;
+        SFX.playUnlock();
+        showToast('تم فتح مجلد رحلة_الشتاء!');
+      } else {
+        GAME.locks.folderTrip.error = 'رمز خاطئ. راجع رسالة نواف.';
+      }
+      renderAll();
+    }
+
+    function startFinalPopupSequence() {
+      if (GAME.finalPopupSequenceStarted) return;
+      GAME.finalPopupSequenceStarted = true;
+
+      const squadPopups = [
+        {
+          sender: 'ماجد',
+          color: 'text-rose-400',
+          text: 'فتحته! ياملقوف كل عام وأنت بخير 😂❤️',
+          time: '12:00 ص'
+        },
+        {
+          sender: 'راشد',
+          color: 'text-sky-400',
+          text: 'كل عام وأنت بألف خير وصحة وسلامة يا خوي، عقبال العمر كله يارب 🎂',
+          time: '12:00 ص'
+        },
+        {
+          sender: 'نواف',
+          color: 'text-purple-400',
+          text: 'هاه شلون الألغاز معك؟ كل عام وأنت بخير يا الذيب، تستاهل أكثر والله',
+          time: '12:01 ص'
+        },
+        {
+          sender: 'يوسف',
+          color: 'text-amber-400',
+          text: 'مبروك عليك السنة الجديدة من عمرك يا إبراهيم، والله يديم جمعتنا ولا يفرقنا',
+          time: '12:01 ص'
+        },
+        {
+          sender: 'فهد',
+          color: 'text-emerald-400',
+          text: 'كل عام وأنت بخير يا بوحمدان 🎉 الوعد الليلة في الاستراحة، العشاء علينا!',
+          time: '12:01 ص'
+        }
+      ];
+
+      // يبدأ بعد 3 ثواني من فتح الملف، ثم يتتابع كل 2.6 ثانية
+      const baseDelay = 3000;
+      const stepGap = 2600;
+
+      squadPopups.forEach((msg, idx) => {
+        const timerId = setTimeout(() => {
+          GAME.celebrationMessages.push({
+            sender: msg.sender,
+            color: msg.color,
+            text: msg.text,
+            time: msg.time,
+            out: false
+          });
+          GAME.endingStage = 2;
+          GAME.readChats = GAME.readChats.filter(id => id !== 'shilla');
+
+          pushLiveBanner(
+            `شلة الاستراحة • ${msg.sender}`,
+            msg.text,
+            'whatsapp_chat',
+            'shilla',
+            2400
+          );
+        }, baseDelay + idx * stepGap);
+
+        popupQueueTimers.push(timerId);
+      });
+    }
+
+    function unlockFinalVault() {
+      const val = (GAME.locks.finalVault.input || '').trim();
+      if (val === GAME.locks.finalVault.code) {
+        GAME.locks.finalVault.unlocked = true;
+        GAME.locks.finalVault.error = '';
+        GAME.clues.unlockedFinal = true;
+        GAME.endingStage = 1;
+        SFX.playUnlock();
+        renderAll();
+        startFinalPopupSequence();
+      } else {
+        GAME.locks.finalVault.error = 'الرمز غير صحيح. اجمع صيغة (الشهر ثم اليوم) .';
+        renderAll();
+      }
+    }
+
+    function renderFileDetailScreen() {
+      if (GAME.activeFileId === 'trip') {
+        if (!GAME.locks.folderTrip.unlocked) {
+          return `
+            <div class="relative w-full h-full bg-black text-white flex flex-col justify-between overflow-hidden">
+              <div>
+                ${renderStatusBar()}
+                <div class="dynamic-island"><span class="island-lens"></span></div>
+                <div class="px-4 pt-3 flex items-center justify-between">
+                  <button type="button" onclick="navigate('files')" class="text-xs font-bold text-[#38bdf8] cursor-pointer">→ الحديثة</button>
+                  <span class="text-xs text-zinc-400">مجلد محمي</span>
+                </div>
+
+                <div class="mt-10 px-5 text-center space-y-4">
+                  <div class="w-14 h-14 mx-auto rounded-2xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-2xl">📁</div>
+                  <div>
+                    <h3 class="text-base font-extrabold text-white">رحلة_الشتاء</h3>
+                    <p class="text-xs text-zinc-400 mt-1">أدخل رمز المجلد (٣ أرقام)</p>
+                  </div>
+
+                  <input
+                    type="text"
+                    maxlength="3"
+                    inputmode="numeric"
+                    dir="ltr"
+                    value="${GAME.locks.folderTrip.input}"
+                    oninput="GAME.locks.folderTrip.input = this.value"
+                    placeholder="•••"
+                    class="w-36 mx-auto block text-center tracking-[0.5em] text-xl font-extrabold bg-[#1c1c1e] border border-white/15 rounded-xl py-2.5 text-white focus:outline-none focus:border-[#38bdf8]"
+                  />
+
+                  ${GAME.locks.folderTrip.error ? `<p class="text-[11px] text-rose-400 font-semibold">${GAME.locks.folderTrip.error}</p>` : ''}
+
+                  <button type="button" onclick="unlockTripFolder()" class="px-6 py-2.5 rounded-xl bg-[#38bdf8] text-black font-extrabold text-xs cursor-pointer">
+                    فتح المجلد
+                  </button>
+                </div>
+              </div>
+              <div onclick="navigate('home')" class="home-indicator"></div>
+            </div>
+          `;
+        }
+
+        return `
+          <div class="relative w-full h-full bg-black text-white flex flex-col justify-between overflow-hidden">
+            <div class="flex-1 overflow-y-auto no-scrollbar pb-16">
+              ${renderStatusBar()}
+              <div class="dynamic-island"><span class="island-lens"></span></div>
+              <div class="px-4 pt-3 flex items-center justify-between">
+                <button type="button" onclick="navigate('files')" class="text-xs font-bold text-[#38bdf8] cursor-pointer">→ الحديثة</button>
+                <span class="text-xs text-emerald-400 font-bold">مفتوح</span>
+              </div>
+
+              <div class="px-4 pt-3 space-y-3">
+                <h3 class="text-lg font-extrabold text-white">محتويات رحلة_الشتاء</h3>
+
+                <div class="rounded-2xl bg-[#1c1c1e] border border-white/10 p-3 space-y-1.5">
+                  <div class="text-xs font-extrabold text-sky-400">١. إيصال_الحجز.txt</div>
+                  <p class="text-[11.5px] text-zinc-300 leading-relaxed">
+                    تم تأكيد حجز استراحة الواحة — جناح رقم 20 ليوم الثلاثاء ١٥، الدخول من الساعة ٨:٠٠ م وحتى الفجر.
+                  </p>
+                </div>
+
+                <div class="rounded-2xl bg-[#1c1c1e] border border-white/10 p-3 space-y-1.5">
+                  <div class="text-xs font-extrabold text-amber-400">٢. ملاحظة_الترتيب.txt</div>
+                  <p class="text-[11.5px] text-zinc-300 leading-relaxed">
+                    كل الخطة كانت عشان نجمع أغراضه في مكان واحد بدون ما يحس.
+                  </p>
+                </div>
+
+                <div class="rounded-2xl bg-[#1c1c1e] border border-white/10 p-3 space-y-1.5">
+                  <div class="text-xs font-extrabold text-rose-400">٣. تنبيه_ماجد.txt</div>
+                  <p class="text-[11.5px] text-zinc-300 leading-relaxed">
+                   لا تنسون الترتيب: الأول الشهر، والثاني هو نفس اليوم اللي ظاهر قدامكم في كل مكان
+                  </p>
+                </div>
+              </div>
+            </div>
+            <div onclick="navigate('home')" class="home-indicator"></div>
+          </div>
+        `;
+      }
+
+      if (!GAME.locks.finalVault.unlocked) {
+        return `
+          <div class="relative w-full h-full bg-black text-white flex flex-col justify-between overflow-hidden">
+            <div>
+              ${renderStatusBar()}
+              <div class="dynamic-island"><span class="island-lens"></span></div>
+              <div class="px-4 pt-3 flex items-center justify-between">
+                <button type="button" onclick="navigate('files')" class="text-xs font-bold text-[#38bdf8] cursor-pointer">→ الحديثة</button>
+                <span class="text-xs text-rose-400 font-bold">ملف مشفر</span>
+              </div>
+
+              <div class="mt-9 px-5 text-center space-y-4">
+                <div class="w-14 h-14 mx-auto rounded-2xl bg-[#2b0909] border border-red-900/60 flex items-center justify-center text-[#ef4444]">
+                  <svg class="w-7 h-7" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 8h-1V6c0-2.76-2.24-5-5-5S7 3.24 7 6v2H6c-1.1 0-2 .9-2 2v10c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V10c0-1.1-.9-2-2-2zm-6 9c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2zm3.1-9H8.9V6c0-1.71 1.39-3.1 3.1-3.1 1.71 0 3.1 1.39 3.1 3.1v2z"/>
+                  </svg>
+                </div>
+                <div>
+                  <h3 class="text-base font-extrabold text-white">لا تفتح</h3>
+                  <p class="text-xs text-zinc-400 mt-1">أدخل رمز التحقق النهائي (٤ أرقام)</p>
+                </div>
+
+                <input
+                  type="text"
+                  maxlength="4"
+                  inputmode="numeric"
+                  dir="ltr"
+                  value="${GAME.locks.finalVault.input}"
+                  oninput="GAME.locks.finalVault.input = this.value"
+                  placeholder="••••"
+                  class="w-44 mx-auto block text-center tracking-[0.5em] text-xl font-extrabold bg-[#1c1c1e] border border-red-500/30 rounded-xl py-2.5 text-white focus:outline-none focus:border-red-400"
+                />
+
+                ${GAME.locks.finalVault.error ? `<p class="text-[11px] text-rose-400 font-semibold leading-relaxed">${GAME.locks.finalVault.error}</p>` : ''}
+
+                <button type="button" onclick="unlockFinalVault()" class="px-6 py-2.5 rounded-xl bg-[#ef4444] hover:bg-red-500 text-white font-extrabold text-xs cursor-pointer">
+                  تأكيد الرمز
+                </button>
+              </div>
+            </div>
+            <div onclick="navigate('home')" class="home-indicator"></div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="relative w-full h-full wp-lock-home text-white flex flex-col justify-between overflow-hidden">
+          <div class="flex-1 overflow-y-auto no-scrollbar pb-16">
+            ${renderStatusBar('١٢:٠٠')}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="px-4 pt-3 flex items-center justify-between">
+              <button type="button" onclick="navigate('files')" class="text-xs font-bold text-zinc-300 cursor-pointer">→ الملفات</button>
+              <span class="text-[11px] font-bold text-amber-300">تم فك التشفير</span>
+            </div>
+
+            <div class="px-4 pt-3 space-y-3 screen-enter">
+              <div class="rounded-2xl bg-black/55 border border-amber-400/30 p-4 backdrop-blur-md text-right space-y-2.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-amber-300">إلى: إبراهيم ❤️</span>
+                  <span class="text-[10.5px] text-zinc-400">١٥ سبتمبر</span>
+                </div>
+
+                <h3 class="text-base font-extrabold text-white leading-snug">
+                  كل عام وأنت بخير حبيبي 🎂
+                </h3>
+
+                <p class="text-[12px] text-zinc-200 leading-relaxed">
+                 سووررييي كانت تمثيلية ممتعة عشان اقولك هابي بيرث داي
+                </p>
+
+                <p class="text-[12px] text-zinc-200 leading-relaxed">
+                  كل عام وأنت بخير وصحة وسعادة، والله يديمك لي حبييي، ويجعل أيامك كلها توفيق وراحة بال وخطواتك دايم للأعلى. .
+                </p>
+
+                <div class="pt-2 border-t border-white/10 flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-amber-300">— زيزي</span>
+                  <span class="text-[10.5px] text-zinc-400">with all lovveee</span>
+                </div>
+              </div>
+
+              <div class="text-center text-[11px] text-zinc-400 pt-1">
+                ${GAME.celebrationMessages.length > 0
+                  ? `وصلت ${GAME.celebrationMessages.length} رسائل من الشباب — اضغط على أي إشعار علوي لفتح الدردشة`
+                  : 'لحظات وتوصلك إشعارات الشباب...'}
+              </div>
+            </div>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderAlarmScreen() {
+      return `
+        <div class="relative w-full h-full wp-alarm text-white flex flex-col justify-between overflow-hidden">
+          <div>
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="mt-24 text-center px-4">
+              <div class="inline-flex items-center gap-1.5 text-[16px] font-bold text-[#fde68a]">
+                <span>⏰</span>
+                <span>تجمع الاستراحة</span>
+              </div>
+              <div class="text-[74px] leading-none font-bold text-white/90 mt-2 tracking-wider">
+                ٨:٠٠
+              </div>
+              <div class="mt-3 text-xs text-amber-200/80">تذكير المنبه: لا تنسى تراجع رسائل ماجد</div>
+              ${GAME.alarmSnoozed ? `<div class="mt-2 text-xs font-bold text-amber-300">تم تأجيل المنبه (غفوة)</div>` : ''}
+            </div>
+          </div>
+
+          <div class="px-5 pb-9 space-y-3">
+            <button
+              type="button"
+              onclick="SFX.stopAlarmSound(); GAME.alarmSnoozed = true; renderAll(); showToast('تم تأجيل المنبه لـ 9 دقائق');"
+              class="w-full py-3.5 rounded-full bg-[#ff9f0a] hover:bg-[#ffa924] active:scale-[0.99] text-black font-extrabold text-[17px] shadow-lg transition cursor-pointer"
+            >
+              غفوة
+            </button>
+            <button
+              type="button"
+              onclick="SFX.stopAlarmSound(); GAME.alarmSnoozed = true; navigate('home');"
+              class="w-full py-3 rounded-full bg-[#2c2c2e] hover:bg-[#3a3a3c] active:scale-[0.99] text-white font-bold text-[15px] transition cursor-pointer"
+            >
+              إيقاف
+            </button>
+          </div>
+          <div onclick="SFX.stopAlarmSound(); navigate('home');" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderCalendarScreen() {
+      GAME.clues.checkedCalendar = true;
+      return `
+        <div class="relative w-full h-full bg-[#0f0f12] text-white flex flex-col justify-between overflow-hidden">
+          <div class="flex-1 overflow-y-auto no-scrollbar pb-16">
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="px-4 pt-3 flex items-center justify-between">
+              <h2 class="text-[24px] font-extrabold text-white">التقويم</h2>
+              <button type="button" onclick="navigate('home')" class="text-xs font-bold text-[#ef4444] cursor-pointer">الرئيسية</button>
+            </div>
+
+            <div class="px-4 mt-3 space-y-3">
+              <div class="rounded-2xl bg-[#1c1c1f] border border-white/10 p-3.5">
+                <div class="text-xs font-extrabold text-[#ef4444]">اليوم • الثلاثاء ١٥</div>
+                <div class="text-sm font-extrabold text-white mt-1">موعد الاستراحة (رقم اليوم: 15)</div>
+                <p class="text-[11.5px] text-zinc-400 mt-1">
+                  ملاحظة الحجز: رقم اليوم (15) هو نفسه الجزء الثاني من رمز مجلد (رحلة_الشتاء) ورمز الملف الأخير.
+                </p>
+              </div>
+
+              <div class="rounded-2xl bg-[#1c1c1f] border border-white/10 p-3.5">
+                
+                <div class="text-sm font-extrabold text-white mt-1">موعد مقفل باسم </div>
+                <p class="text-[11.5px] text-zinc-400 mt-1">
+                  تذكير سنوي متكرر — تم إخفاء التفاصيل عن شاشة القفل.
+                </p>
+              </div>
+            </div>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderPhoneScreen() {
+      const logs = [
+        { name: 'ماجد', sub: 'جوال • مكالمة فائتة (٢)', time: '٧:٥٢ ص', missed: true },
+        { name: 'راشد', sub: 'واتساب صوتي', time: '٧:٣٥ ص', missed: false },
+        { name: 'نواف', sub: 'جوال • مكالمة صادرة (١ د)', time: 'أمس', missed: false },
+        { name: 'فهد', sub: 'جوال • مكالمة واردة (٣ د)', time: 'أمس', missed: false }
+      ];
+
+      return `
+        <div class="relative w-full h-full bg-black text-white flex flex-col justify-between overflow-hidden">
+          <div class="flex-1 overflow-y-auto no-scrollbar pb-16">
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="px-4 pt-3 flex items-center justify-between">
+              <h2 class="text-[24px] font-extrabold text-white">المكالمات</h2>
+              <button type="button" onclick="navigate('home')" class="text-xs font-bold text-[#4ade80] cursor-pointer">الرئيسية</button>
+            </div>
+
+            <div class="mt-3 px-4 divide-y divide-white/10">
+              ${logs.map(l => `
+                <div onclick="${l.name === 'ماجد' ? 'triggerIncomingCall()' : `showToast('سجل المكالمة مع ${l.name}: ${l.sub}')`}" class="py-3 flex items-center justify-between cursor-pointer">
+                  <div class="text-right">
+                    <div class="text-[13.5px] font-bold ${l.missed ? 'text-[#ff3b30]' : 'text-white'}">${l.name}</div>
+                    <div class="text-[11px] text-zinc-400">${l.sub}</div>
+                  </div>
+                  <div class="flex items-center gap-2">
+                    <span class="text-[11px] text-zinc-400">${l.time}</span>
+                    ${l.name === 'ماجد' ? `<span class="text-xs text-[#4ade80] font-bold">إعادة اتصال</span>` : ''}
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function renderTerminalScreen() {
+      return `
+        <div class="relative w-full h-full bg-[#0c0d10] text-emerald-400 font-mono flex flex-col justify-between overflow-hidden">
+          <div class="flex-1 overflow-y-auto no-scrollbar pb-16">
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="px-4 pt-3 flex items-center justify-between border-b border-white/10 pb-2">
+              <span class="text-xs font-bold text-white">Terminal — diagnostics</span>
+              <button type="button" onclick="navigate('home')" class="text-xs text-zinc-400 cursor-pointer">exit</button>
+            </div>
+
+            <div class="p-3.5 space-y-2 text-[11px] leading-relaxed" dir="ltr">
+              ${GAME.terminalHistory.map(line => `<div>${line}</div>`).join('')}
+            </div>
+
+            <div class="px-3.5 mt-2 flex flex-wrap gap-1.5" dir="ltr">
+              <button type="button" onclick="runTerminalCmd('help')" class="px-2.5 py-1 rounded bg-white/10 text-white text-[10px] cursor-pointer">help</button>
+              <button type="button" onclick="runTerminalCmd('logs')" class="px-2.5 py-1 rounded bg-white/10 text-white text-[10px] cursor-pointer">logs</button>
+              <button type="button" onclick="runTerminalCmd('hint')" class="px-2.5 py-1 rounded bg-white/10 text-white text-[10px] cursor-pointer">hint</button>
+            </div>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function runTerminalCmd(cmd) {
+      GAME.clues.unlockedLog = true;
+      if (cmd === 'help') {
+        GAME.terminalHistory.push('$ help -> commands: logs, hint');
+      } else if (cmd === 'logs') {
+        GAME.terminalHistory.push('$ logs -> [07:55] Vault "لا تفتح" locked with 4-digit MMDD format.');
+      } else if (cmd === 'hint') {
+        GAME.terminalHistory.push('$ hint -> Check Rashid chat + White car photo for Note PIN (4 digits).');
+      }
+      renderAll();
+    }
+
+    function renderIncomingCallOverlay() {
+      if (!GAME.callState.active) return '';
+
+      const script = [
+        { speaker: 'ماجد', text: 'ألو؟ هلا والله، مين معي؟ لقيت الجوال عند الممشى صح؟' },
+        { speaker: 'ماجد', text: 'اسمعني زين الله يسعدك، الجوال هذا لخوينا، بالله كلمني واتس عشان نتواصل عن طريقة اعادتك للجوال.' },
+        { speaker: 'ماجد', text: 'بالله لاتفتح الملفات ولا تحوس ف الجوال ' },
+        { speaker: 'ماجد', text: 'يعطيك العافية يا بطل، ننتظرك!' }
+      ];
+
+      if (!GAME.callState.answered) {
+        return `
+          <div class="absolute inset-0 z-50 bg-black/90 backdrop-blur-xl text-white flex flex-col justify-between px-6 py-14 screen-enter">
+            <div class="text-center mt-6">
+              <div class="text-xs text-zinc-400 font-bold">${GAME.callState.sub}</div>
+              <div class="text-3xl font-extrabold text-white mt-2">${GAME.callState.caller}</div>
+              <div class="mt-6 w-20 h-20 mx-auto rounded-full bg-rose-900/60 border border-rose-400/40 flex items-center justify-center text-2xl font-extrabold text-rose-200 ring-pulse">
+                م
+              </div>
+            </div>
+
+            <div class="flex items-center justify-around pb-4">
+              <button type="button" onclick="endCall()" class="flex flex-col items-center gap-2 cursor-pointer">
+                <span class="w-16 h-16 rounded-full bg-[#ff3b30] flex items-center justify-center text-white text-xl shadow-lg">✕</span>
+                <span class="text-xs font-bold text-zinc-300">رفض</span>
+              </button>
+
+              <button type="button" onclick="answerCall()" class="flex flex-col items-center gap-2 cursor-pointer">
+                <span class="w-16 h-16 rounded-full bg-[#25d366] flex items-center justify-center text-black text-xl font-extrabold shadow-lg ring-pulse">📞</span>
+                <span class="text-xs font-bold text-zinc-300">رد</span>
+              </button>
+            </div>
+          </div>
+        `;
+      }
+
+      const currentLine = script[GAME.callState.step];
+
+      return `
+        <div class="absolute inset-0 z-50 bg-black/92 backdrop-blur-xl text-white flex flex-col justify-between px-5 py-12 screen-enter">
+          <div class="text-center mt-4">
+            <div class="text-xs text-[#4ade80] font-bold">مكالمة جارية • 00:${12 + GAME.callState.step * 7}</div>
+            <div class="text-2xl font-extrabold text-white mt-1">${GAME.callState.caller}</div>
+          </div>
+
+          <div class="rounded-2xl bg-[#181a20] border border-white/10 p-4 text-right space-y-2">
+            <div class="text-xs font-extrabold text-rose-400">${currentLine.speaker}:</div>
+            <p class="text-sm text-white leading-relaxed">${currentLine.text}</p>
+          </div>
+
+          <div class="flex items-center justify-between gap-3 pb-3">
+            <button type="button" onclick="endCall()" class="px-4 py-3 rounded-full bg-[#ff3b30] text-white text-xs font-extrabold cursor-pointer">
+              إنهاء المكالمة
+            </button>
+
+            <button type="button" onclick="nextCallLine()" class="flex-1 py-3 rounded-full bg-white/15 hover:bg-white/20 text-white text-xs font-extrabold cursor-pointer">
+              ${GAME.callState.step < script.length - 1 ? 'متابعة الحوار ←' : 'إغلاق المكالمة'}
+            </button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderLiveBannerOverlay() {
+      if (!GAME.liveBanner) return '';
+      return `
+        <div onclick="dismissLiveBanner()" class="absolute top-11 inset-x-3 z-50 cursor-pointer rounded-2xl bg-[#1c1d24]/95 border border-emerald-400/35 px-3.5 py-2.5 shadow-2xl backdrop-blur-xl flex items-start gap-2.5 screen-enter">
+          <div class="w-8 h-8 rounded-full bg-[#25d366] text-black font-extrabold text-xs flex items-center justify-center shrink-0 mt-0.5">W</div>
+          <div class="flex-1 min-w-0 text-right">
+            <div class="flex items-center justify-between">
+              <span class="text-[11.5px] font-extrabold text-white truncate">${GAME.liveBanner.title}</span>
+              <span class="text-[10px] text-zinc-400">${GAME.liveBanner.time}</span>
+            </div>
+            <p class="text-[11px] text-zinc-200 leading-snug mt-0.5">${GAME.liveBanner.body}</p>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSafariScreen() {
+      const bookmarks = [
+        {
+          id: 'b1',
+          title: 'استراحة الواحة — موقع الوصول',
+          domain: 'maps.apple.com',
+          url: 'https://maps.apple.com/?q=oasis-resthouse',
+          note: 'نقطة التجمع الليلة بعد الساعة ٨:٠٠ م — جناح رقم 20.'
+        },
+        {
+          id: 'b2',
+          title: 'محطة الوقود وطريق المطار',
+          domain: 'weather-route.local',
+          url: 'https://weather-route.local/ahsa-route',
+          note: 'آخر توقف قبل الاستراحة — التقطت صورة العداد عند المسافة 15 كم.'
+        },
+        {
+          id: 'b3',
+          title: 'تنبيه الخصوصية — سجل التصفح',
+          domain: 'privacy.local',
+          url: 'https://privacy.local/incognito-log',
+          note: 'تم مسح سجل التصفح السابق تلقائياً بناءً على إعدادات الجوال.'
+        }
+      ];
+
+      const active = bookmarks.find(b => b.url === GAME.safariUrl) || bookmarks[0];
+
+      return `
+        <div class="relative w-full h-full bg-[#111216] text-white flex flex-col justify-between overflow-hidden">
+          <div class="flex-1 overflow-y-auto no-scrollbar pb-20">
+            ${renderStatusBar()}
+            <div class="dynamic-island"><span class="island-lens"></span></div>
+
+            <div class="px-4 pt-3 flex items-center justify-between">
+              <button type="button" onclick="navigate('home')" class="text-xs font-bold text-sky-400 cursor-pointer">→ الرئيسية</button>
+              <span class="text-xs font-extrabold text-white">سفاري</span>
+              <button type="button" onclick="showToast('تم مسح سجل التصفح المؤقت')" class="text-[11px] text-zinc-400 hover:text-white cursor-pointer">مسح</button>
+            </div>
+
+            <div class="px-4 mt-2.5">
+              <div class="rounded-xl bg-[#1e2028] border border-white/10 px-3 py-2 flex items-center justify-between gap-2 text-[11px] text-zinc-300" dir="ltr">
+                <span class="text-zinc-500">🔒</span>
+                <span class="truncate font-mono">${active.url}</span>
+                <button type="button" onclick="showToast('تم نسخ الرابط')" class="text-sky-400 font-bold shrink-0 cursor-pointer">↻</button>
+              </div>
+            </div>
+
+            <div class="px-4 mt-3">
+              <div class="rounded-2xl bg-[#181a22] border border-white/10 p-3.5 text-right space-y-1.5">
+                <div class="flex items-center justify-between">
+                  <span class="text-xs font-extrabold text-white">${active.title}</span>
+                  <span class="text-[10px] text-sky-400 font-semibold">${active.domain}</span>
+                </div>
+                <p class="text-[11.5px] text-zinc-300 leading-relaxed">${active.note}</p>
+              </div>
+            </div>
+
+            <div class="px-4 mt-4 space-y-2">
+              <div class="text-xs font-extrabold text-zinc-400 text-right">المفضلة</div>
+              ${bookmarks.map(b => `
+                <button
+                  type="button"
+                  onclick="GAME.safariUrl = '${b.url}'; renderAll();"
+                  class="w-full text-right rounded-2xl bg-white/[0.05] hover:bg-white/[0.1] border border-white/10 p-3 transition cursor-pointer block"
+                >
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="text-xs font-bold text-white truncate">${b.title}</span>
+                    <span class="text-[10px] text-zinc-400 shrink-0">${b.domain}</span>
+                  </div>
+                  <p class="text-[11px] text-zinc-400 mt-1 line-clamp-1">${b.note}</p>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="bg-[#161820]/95 backdrop-blur-md border-t border-white/10 pt-2 pb-5 px-6 flex items-center justify-around text-center text-xs text-sky-400 font-bold">
+            <button type="button" onclick="GAME.safariUrl = bookmarks[0].url; renderAll();" class="cursor-pointer">‹</button>
+            <button type="button" onclick="GAME.safariUrl = bookmarks[1].url; renderAll();" class="cursor-pointer">›</button>
+            <button type="button" onclick="showToast('إضافة إلى المفضلة')" class="cursor-pointer">⇪</button>
+            <button type="button" onclick="navigate('home')" class="cursor-pointer text-zinc-300">الرئيسية</button>
+          </div>
+          <div onclick="navigate('home')" class="home-indicator"></div>
+        </div>
+      `;
+    }
+
+    function getScreenMarkup() {
+      switch (GAME.screen) {
+        case 'lock': return renderLockScreen();
+        case 'home': return renderHomeScreen();
+        case 'whatsapp': return renderWhatsAppScreen();
+        case 'whatsapp_chat': return renderWhatsAppChatScreen();
+        case 'notes': return renderNotesScreen();
+        case 'note_detail': return renderNoteDetailScreen();
+        case 'photos': return renderPhotosScreen();
+        case 'photo_detail': return renderPhotoDetailScreen();
+        case 'camera': return renderCameraScreen();
+        case 'files': return renderFilesScreen();
+        case 'file_detail': return renderFileDetailScreen();
+        case 'alarm': return renderAlarmScreen();
+        case 'calendar': return renderCalendarScreen();
+        case 'phone': return renderPhoneScreen();
+        case 'terminal': return renderTerminalScreen();
+        case 'safari': return renderSafariScreen();
+        case 'calculator': return renderCalculatorScreen();
+        default: return renderLockScreen();
+      }
+    }
+
+    function renderAll() {
+      const mount = document.getElementById('singleMount');
+      if (!mount) return;
+
+      mount.innerHTML = `
+        <div class="iphone-bezel">
+          <span class="side-btn-left-1" onclick="showToast('زر الصامت')" title="الصامت"></span>
+          <span class="side-btn-left-2" onclick="showToast('رفع الصوت')" title="رفع الصوت"></span>
+          <span class="side-btn-left-3" onclick="showToast('خفض الصوت')" title="خفض الصوت"></span>
+          <span class="side-btn-right" onclick="navigate(GAME.screen === 'lock' ? 'home' : 'lock')" title="زر القفل"></span>
+          <div class="iphone-screen">
+            ${getScreenMarkup()}
+            ${renderLiveBannerOverlay()}
+            ${renderIncomingCallOverlay()}
+          </div>
+        </div>
+      `;
+    }
+
+    // تشغيل المنبه تلقائياً بعد دقيقة (60 ثانية) من فتح اللعبة
+    function scheduleOneMinuteAlarm() {
+      setTimeout(() => {
+        if (GAME.alarmTriggeredByTimer || GAME.alarmSnoozed) return;
+        GAME.alarmTriggeredByTimer = true;
+
+        // إذا كان اللاعب على شاشة القفل أو الرئيسية يفتح المنبه مباشرة، وإلا يظهر بانر تنبيه فوق الشاشة ويبدأ صوت المنبه
+        if (GAME.screen === 'lock' || GAME.screen === 'home') {
+          navigate('alarm');
+        } else {
+          SFX.startAlarmSound();
+          pushLiveBanner(
+            '⏰ المنبه (٨:٠٠)',
+            'حان وقت تجمع الاستراحة! اضغط هنا لفتح المنبه',
+            'alarm',
+            null,
+            8000
+          );
+        }
+      }, 60000);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      renderAll();
+      scheduleOneMinuteAlarm();
+    });
+
+    let isFlashlightOn = false;
+
+    function toggleFlashlight(btn) {
+      isFlashlightOn = !isFlashlightOn;
+      
+      if (isFlashlightOn) {
+        showToast('تم تشغيل المصباح اليدوي');
+        btn.classList.add('text-yellow-400', 'border-yellow-400/50');
+        btn.classList.remove('text-white', 'border-white/10');
+      } else {
+        showToast('تم إطفاء المصباح اليدوي');
+        btn.classList.remove('text-yellow-400', 'border-yellow-400/50');
+        btn.classList.add('text-white', 'border-white/10');
+      }
+    }
+
+    let isVoicePlaying = false;
+    let voiceElapsed = 0;
+    const voiceTotal = 14;
+    let voiceTimer = null;
+
+    function openMusicApp() {
+      document.getElementById('musicAppModal').classList.remove('hidden');
+    }
+
+    function closeMusicApp() {
+      document.getElementById('musicAppModal').classList.add('hidden');
+      stopVoiceClip();
+    }
+
+    function formatSec(sec) {
+      const s = Math.floor(sec);
+      return `0:${s < 10 ? '0' : ''}${s}`;
+    }
+
+    function updateVoiceUI() {
+      const pct = (voiceElapsed / voiceTotal) * 100;
+      document.getElementById('voiceProgressBar').style.width = `${pct}%`;
+      document.getElementById('voiceCurrentTime').textContent = formatSec(voiceElapsed);
+      document.getElementById('voicePlayIcon').textContent = isVoicePlaying ? '❚❚' : '▶';
+      document.getElementById('voiceStatusText').textContent = isVoicePlaying
+        ? 'جاري التشغيل الآن • 0:14'
+        : 'متوقف مؤقتاً • 0:14';
+    }
+
+    function toggleVoiceClip() {
+      if (isVoicePlaying) {
+        stopVoiceClip();
+      } else {
+        isVoicePlaying = true;
+        updateVoiceUI();
+        voiceTimer = setInterval(() => {
+          voiceElapsed += 1;
+          if (voiceElapsed >= voiceTotal) {
+            voiceElapsed = voiceTotal;
+            updateVoiceUI();
+            setTimeout(() => {
+              voiceElapsed = 0;
+              stopVoiceClip();
+              document.getElementById('voiceStatusText').textContent = 'انتهى المقطع • 0:14';
+            }, 400);
+          } else {
+            updateVoiceUI();
+          }
+        }, 1000);
+      }
+    }
+
+    function stopVoiceClip() {
+      isVoicePlaying = false;
+      clearInterval(voiceTimer);
+      voiceTimer = null;
+      updateVoiceUI();
+    }
+
+    function openSpotlightSearch() {
+      const modal = document.getElementById('spotlightModal');
+      const input = document.getElementById('spotlightInput');
+      if (!modal || !input) return;
+      modal.classList.remove('hidden');
+      input.value = '';
+      updateSpotlightResults('');
+      setTimeout(() => input.focus(), 60);
+    }
+
+    function closeSpotlightSearch() {
+      const modal = document.getElementById('spotlightModal');
+      if (modal) modal.classList.add('hidden');
+    }
+
+    function getSearchableItems() {
+      const items = [];
+
+      const chats = getChatsData();
+      chats.forEach(chat => {
+        const allText = chat.messages.map(m => `${m.sender}: ${m.text}`).join(' — ');
+        items.push({
+          type: 'واتساب',
+          badgeClass: 'bg-emerald-500/20 text-emerald-300',
+          title: chat.name,
+          snippet: chat.preview,
+          searchText: `${chat.name} ${chat.subtitle} ${chat.preview} ${allText}`,
+          onSelect: `openChat('${chat.id}')`
+        });
+      });
+
+      const notesList = [
+        {
+          id: 'note1',
+          title: 'تذكير سريع قبل الطلعة',
+          snippet: 'لا تنسى تقفل المجلد قبل ما توصل، والرموز موزعة بين الشباب...'
+        },
+        {
+          id: 'note_secret',
+          title: 'إحداثيات الاستراحة وتوزيع الرموز',
+          snippet: 'ملاحظة مقفلة برمز من ٤ أرقام — تحتوي على توزيع خانات الملف الأخير'
+        },
+        {
+          id: 'note2',
+          title: 'قائمة الأغراض الناقصة',
+          snippet: 'فحم، ثلج، شواحن إضافية، ظرف أبيض مكتوب عليه بعد ١٢:٠٠ ص'
+        }
+      ];
+      notesList.forEach(n => {
+        items.push({
+          type: 'ملاحظات',
+          badgeClass: 'bg-amber-500/20 text-amber-300',
+          title: n.title,
+          snippet: n.snippet,
+          searchText: `${n.title} ${n.snippet}`,
+          onSelect: `openNote('${n.id}')`
+        });
+      });
+
+      const photosList = getPhotosList();
+      photosList.forEach(p => {
+        items.push({
+          type: 'الصور',
+          badgeClass: 'bg-rose-500/20 text-rose-300',
+          title: p.title,
+          snippet: p.caption,
+          searchText: `${p.title} ${p.caption} ${p.date}`,
+          onSelect: `GAME.activePhotoId = '${p.id}'; GAME.clues.checkedPhotoExif = true; navigate('photo_detail');`
+        });
+      });
+
+      items.push({
+        type: 'الملفات',
+        badgeClass: 'bg-sky-500/20 text-sky-300',
+        title: 'رحلة_الشتاء',
+        snippet: 'مجلد محمي برمز من ٣ خانات — يحتوي على تفاصيل الحجز والتنبيهات',
+        searchText: 'رحلة الشتاء حجز الاستراحة جناح 20 رمز ثلاث خانات',
+        onSelect: `GAME.activeFileId = 'trip'; navigate('file_detail');`
+      });
+      items.push({
+        type: 'الملفات',
+        badgeClass: 'bg-red-500/20 text-red-300',
+        title: 'لا تفتح',
+        snippet: 'ملف مشفر برمز من ٤ أرقام بصيغة (الشهر ثم اليوم)',
+        searchText: 'لا تفتح ملف مشفر رمز نهائي شهر يوم',
+        onSelect: `GAME.activeFileId = 'final'; navigate('file_detail');`
+      });
+
+      items.push({
+        type: 'التقويم',
+        badgeClass: 'bg-purple-500/20 text-purple-300',
+        title: 'التقويم — الثلاثاء ١٥',
+        snippet: 'موعد الاستراحة (اليوم 15) وتذكير مناسبة خاصة 15 / 09',
+        searchText: 'التقويم الثلاثاء 15 الاستراحة 09 سبتمبر إبراهيم',
+        onSelect: `navigate('calendar')`
+      });
+      items.push({
+        type: 'الكاميرا',
+        badgeClass: 'bg-zinc-500/20 text-zinc-200',
+        title: 'الكاميرا RAW',
+        snippet: 'وضع RAW • تاريخ 15 • بيانات اللقطة على الرخام',
+        searchText: 'الكاميرا RAW تاريخ 15 رخام مجسم',
+        onSelect: `navigate('camera')`
+      });
+      items.push({
+        type: 'سفاري',
+        badgeClass: 'bg-cyan-500/20 text-cyan-300',
+        title: 'سفاري — استراحة الواحة',
+        snippet: 'المواقع المحفوظة وسجل التصفح في سفاري',
+        searchText: 'سفاري استراحة الواحة المفضلة سجل التصفح',
+        onSelect: `navigate('safari')`
+      });
+
+      return items;
+    }
+
+    function updateSpotlightResults(query) {
+      const container = document.getElementById('spotlightResults');
+      if (!container) return;
+
+      const q = (query || '').trim().toLowerCase();
+      const all = getSearchableItems();
+
+      const matches = q
+        ? all.filter(item => item.searchText.toLowerCase().includes(q))
+        : all.slice(0, 6);
+
+      if (matches.length === 0) {
+        container.innerHTML = `
+          <div class="py-8 text-center text-xs text-zinc-400">
+            ما لقينا نتائج مطابقة لـ "<span class="text-white font-bold">${query}</span>"
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = matches.map(item => `
+        <button
+          type="button"
+          onclick="closeSpotlightSearch(); ${item.onSelect}"
+          class="w-full text-right rounded-2xl bg-white/[0.06] hover:bg-white/[0.12] border border-white/10 p-2.5 transition cursor-pointer block"
+        >
+          <div class="flex items-center justify-between gap-2">
+            <span class="text-xs font-extrabold text-white truncate">${item.title}</span>
+            <span class="px-2 py-0.5 rounded-full text-[9.5px] font-bold shrink-0 ${item.badgeClass}">${item.type}</span>
+          </div>
+          <p class="text-[11px] text-zinc-400 mt-1 line-clamp-2 leading-snug">${item.snippet}</p>
+        </button>
+      `).join('');
+    }
+  </script>
+</body>
+</html>
